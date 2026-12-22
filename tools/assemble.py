@@ -67,7 +67,7 @@ for k, v in cs.items():
 
 catalog = unflatten(cs)
 os.makedirs(os.path.join(ROOT, "locales"), exist_ok=True)
-with open(os.path.join(ROOT, "locales", "cs.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(ROOT, "locales", "cs.json"), "w", encoding="utf-8", newline="\n") as f:
     json.dump(catalog, f, ensure_ascii=False, indent=2)
     f.write("\n")
 

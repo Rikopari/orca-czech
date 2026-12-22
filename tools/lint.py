@@ -29,10 +29,13 @@ from catalog import CS_PLURALS, PLURAL_RE, flatten, is_protected, load_json, str
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERBOSE = "--verbose" in sys.argv
 ORCA_APP = "/Applications/Orca.app"
+if sys.platform == "win32":
+    ORCA_APP = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "orca")
 if "--orca" in sys.argv:
     ORCA_APP = sys.argv[sys.argv.index("--orca") + 1]
+RESOURCES = "resources" if sys.platform == "win32" else "Contents/Resources"
 LIVE_PROTECTED = os.path.join(
-    ORCA_APP, "Contents/Resources/app.asar.unpacked/out/shared/plugins/languages/protected-copy-keys.json"
+    ORCA_APP, RESOURCES, "app.asar.unpacked/out/shared/plugins/languages/protected-copy-keys.json"
 )
 
 en = flatten(load_json(os.path.join(ROOT, "tools", "en.json")))
@@ -170,7 +173,7 @@ def report(title, bucket, limit):
 ALLOW_PATH = os.path.join(ROOT, "tools", "lint-allow.json")
 if "--write-allow" in sys.argv:
     allow_out = {cat: sorted(i for i, _ in items) for cat, items in warnings.items()}
-    with open(ALLOW_PATH, "w", encoding="utf-8") as f:
+    with open(ALLOW_PATH, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"_poznamka": "Prověřená varování lintu, která jsou v pořádku. Nová varování se hlásí dál. "
                    "Přegenerování: python3 -I tools/lint.py --write-allow (jen po ruční kontrole!)", **allow_out},
                   f, ensure_ascii=False, indent=1)

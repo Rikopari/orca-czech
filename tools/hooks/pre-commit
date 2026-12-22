@@ -12,9 +12,13 @@ if ! git diff --quiet -- locales tools orca-plugin.json; then
   exit 1
 fi
 
-python3 -I tools/lint.py
+# Ve Windows bývá „python3“ jen zástupce Microsoft Store, který nic nespustí.
+PY=python3
+"$PY" -c "" >/dev/null 2>&1 || PY=python
+"$PY" -I -X utf8 tools/lint.py
 
 ORCA=${ORCA_CLI:-/Applications/Orca.app/Contents/Resources/bin/orca}
+[ -x "$ORCA" ] || ORCA=$(command -v orca || echo "$ORCA")
 if [ -x "$ORCA" ]; then
   "$ORCA" plugin validate . >/dev/null || { "$ORCA" plugin validate .; exit 1; }
   echo "orca plugin validate: ok"

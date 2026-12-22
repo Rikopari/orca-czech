@@ -65,7 +65,7 @@ def flush():
         if it["type"] == "text" and len(it["keys"]) > 6:
             it["keys_total"] = len(it["keys"])
             it["keys"] = it["keys"][:6]
-    with open(os.path.join(ROOT, "work", f"batch-{idx:02d}.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "work", f"batch-{idx:02d}.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(batch, f, ensure_ascii=False, indent=1)
     print(f"batch-{idx:02d}: {len(batch)} položek, {acc} znaků")
     batch, acc, idx = [], 0, idx + 1

@@ -43,7 +43,7 @@ stale = [k for k in cs if source(new, k) is None or source(new, k) != source(old
          or (k.endswith("_one") and new.get(k) != old.get(k))]
 for k in stale:
     del cs[k]
-with open(cs_path, "w", encoding="utf-8") as f:
+with open(cs_path, "w", encoding="utf-8", newline="\n") as f:
     json.dump(unflatten(cs), f, ensure_ascii=False, indent=2)
     f.write("\n")
 shutil.copyfile(sys.argv[1], os.path.join(ROOT, "tools", "en.json"))

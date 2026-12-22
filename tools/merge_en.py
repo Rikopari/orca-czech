@@ -43,7 +43,7 @@ for path, value in release.items():
 only_release = [k for k in release if k not in main]
 differs = [k for k in release if k in main and release[k] != main[k]]
 only_main = [k for k in main if k not in release]
-with open(out_path, "w", encoding="utf-8") as f:
+with open(out_path, "w", encoding="utf-8", newline="\n") as f:
     json.dump(merged, f, ensure_ascii=False, indent=2)
     f.write("\n")
 print(f"klíčů celkem {len(flatten(merged))}: jen ve vydání {len(only_release)}, "

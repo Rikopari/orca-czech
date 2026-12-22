@@ -5,14 +5,14 @@ Komunitní jazykový balíček, který přeloží rozhraní [Orcy](https://onorc
 ## Instalace z GitHubu
 
 ```bash
-orca plugin install tomasmarik-sys/orca-czech
+orca plugin install Rikopari/orca-czech
 ```
 
-Nebo v Orce: **Settings → Plugins → Add plugin**, zvol instalaci z Gitu a zadej `tomasmarik-sys/orca-czech`. Orca nainstaluje nejnovější označenou verzi (tag `vX.Y.Z`). Balíček obsahuje jen překlady, takže se zapne bez schvalování. Pak v **Settings → Appearance → Language** vyber **čeština**.
+Nebo v Orce: **Settings → Plugins → Add plugin**, zvol instalaci z Gitu a zadej `Rikopari/orca-czech`. Orca nainstaluje nejnovější označenou verzi (tag `vX.Y.Z`). Balíček obsahuje jen překlady, takže se zapne bez schvalování. Pak v **Settings → Appearance → Language** vyber **čeština**.
 
 ## Instalace pro vývoj (ze složky)
 
-1. Naklonuj repozitář na disk: `git clone https://github.com/tomasmarik-sys/orca-czech.git`.
+1. Naklonuj repozitář na disk: `git clone https://github.com/Rikopari/orca-czech.git`.
 2. V Orce otevři **Settings → Plugins → Development** (Vývoj).
 3. Klikni na **Add path** a zadej cestu ke složce `orca-czech` (tu, ve které je `orca-plugin.json`).
 4. Potvrď kontrolu pluginu a zapni ho.
@@ -32,20 +32,20 @@ Klíče, které v balíčku chybí, Orca zobrazí anglicky. Bezpečnostní dialo
 ## Kontrola
 
 ```bash
-python3 -I tools/assemble.py
+python3 -I -X utf8 tools/assemble.py
 ```
 
 Skript složí přeložené dávky z `work/`, zapíše `locales/cs.json` a zkontroluje pravidla Orcy: zachování proměnných `{{…}}` a značek `<…>`, délkový limit (max(64, 4× angličtina)), žádné přidané řádky, žádné řídicí znaky ani chráněné klíče, velikost do 5 MB.
 
-Ruční opravy jednotlivých klíčů patří do `tools/overrides.json` (hodnota `null` klíč vynechá). Po úpravě spusť `python3 -I tools/assemble.py --merge`.
+Ruční opravy jednotlivých klíčů patří do `tools/overrides.json` (hodnota `null` klíč vynechá). Po úpravě spusť `python3 -I -X utf8 tools/assemble.py --merge`.
 
 ```bash
-python3 -I tools/lint.py            # --verbose vypíše všechna varování
+python3 -I -X utf8 tools/lint.py            # --verbose vypíše všechna varování
 ```
 
 Lint kontroluje hotový `locales/cs.json`. **Chyby** (blokují commit): pravidla Orcy, chráněné klíče, vykání, trojtečka jinak než v angličtině, neúplný plurál, záměna Remove/Delete („Odebrat“/„Smazat“), override neprojevený v `cs.json`. **Varování** (k ruční kontrole): klíče chráněné v nainstalované Orce, stejný překlad pro různé texty v jedné komponentě, předložka před názvem aplikace nebo služby („v {{app}}“), víceslovný text shodný s angličtinou.
 
-Prověřená varování, která jsou v pořádku, jsou v `tools/lint-allow.json` a lint je už nehlásí. Po aktualizaci Orcy se tak ukážou jen nová. Když nová varování projdeš a jsou v pořádku, ulož je přes `python3 -I tools/lint.py --write-allow`.
+Prověřená varování, která jsou v pořádku, jsou v `tools/lint-allow.json` a lint je už nehlásí. Po aktualizaci Orcy se tak ukážou jen nová. Když nová varování projdeš a jsou v pořádku, ulož je přes `python3 -I -X utf8 tools/lint.py --write-allow`.
 
 ### Git hook
 
@@ -61,16 +61,21 @@ Automaticky nejde poznat, jestli je text tlačítko, nebo stav („Otevřít“ 
 
 ## Aktualizace po nové verzi Orcy
 
-1. Stáhni anglický katalog vydané verze (tag, např. `v1.4.263`) i větve main ze zdrojáků Orcy (`src/renderer/src/i18n/locales/en.json` v repozitáři stablyai/orca, příkazy jsou v `tools/merge_en.py`) a slouč je: `python3 -I tools/merge_en.py en-release.json en-main.json en-merged.json`.
-2. `python3 -I tools/update.py en-merged.json`: odstraní zastaralé překlady a uloží nový zdroj. Do `tools/protected-copy-keys.json` doplň chráněné klíče vydané Orcy (`/Applications/Orca.app/Contents/Resources/app.asar.unpacked/out/shared/plugins/languages/protected-copy-keys.json`) a překlady klíčů, které se tím staly chráněnými, z `locales/cs.json` odeber.
-3. `python3 -I tools/prep.py 1 --missing-only`: vytvoří dávku jen s novými a změněnými texty.
-4. Přelož `work/batch-00.json` do `work/out-00-01.json` (formát popisuje `tools/check_batch.py`), zkontroluj přes `python3 -I tools/check_batch.py 00`.
-5. `python3 -I tools/assemble.py --merge` a zvyš `version` v `orca-plugin.json`.
-6. `python3 -I tools/lint.py` a ruční kontrola v Orce (viz výše).
+1. Stáhni anglický katalog vydané verze (tag, např. `v1.4.319`) ze zdrojáků Orcy (`src/renderer/src/i18n/locales/en.json` v repozitáři `stablyai/orca`) jako `en-release.json`. Pokud chceš překládat dopředu i texty z větve main, slouč oba katalogy přes `tools/merge_en.py`. Starý `tools/en.json` a `locales/cs.json` si zkopíruj stranou.
+2. `python3 -I -X utf8 tools/update.py en-release.json`: odstraní zastaralé překlady a uloží nový zdroj. Do `tools/protected-copy-keys.json` ulož chráněné klíče vydané Orcy (v instalaci `resources/app.asar.unpacked/out/shared/plugins/languages/protected-copy-keys.json`, na macOS pod `Orca.app/Contents/Resources/`) a překlady klíčů, které se tím staly chráněnými, z `locales/cs.json` odeber.
+3. `python3 -I -X utf8 tools/reuse.py stary-en.json stary-cs.json`: doplní klíče, jejichž anglický text už jednoznačný překlad má (Orca při refaktoringu klíče často přejmenuje).
+4. `python3 -I -X utf8 tools/prep.py 1 --missing-only`: vytvoří dávku jen s novými a změněnými texty.
+5. Přelož `work/batch-00.json` do `work/out-00-01.json` (formát popisuje `tools/check_batch.py`), zkontroluj přes `python3 -I -X utf8 tools/check_batch.py 00`.
+6. `python3 -I -X utf8 tools/assemble.py --merge` a zvyš `version` v `orca-plugin.json`.
+7. `python3 -I -X utf8 tools/lint.py` a ruční kontrola v Orce (viz výše).
+
+Ve Windows použij `python` místo `python3`.
 
 ## Zdroj překladu
 
-Anglický katalog (`tools/en.json`) je sloučení vydané Orcy `v1.4.263` a větve main (commit `d161ce3`, 18. 11. 2026) přes `tools/merge_en.py`. Texty z vydání mají přednost, klíče z main, které zatím nevyšly, jsou přeložené dopředu. Stejně tak `tools/protected-copy-keys.json` je sjednocení seznamu z main a z vydané Orcy. Překlad vznikl strojově s pomocí Claude podle `STYLE.md` a prochází lidskou revizí.
+Projekt navazuje na [tomasmarik-sys/orca-czech](https://github.com/tomasmarik-sys/orca-czech) od Tomáše Maříka (verze 0.1.2 pro Orcu 1.4.263): přebírá jeho překlad, styl i nástroje včetně historie repozitáře. Verze 0.2.0 doplňuje a aktualizuje texty pro Orcu 1.4.319.
+
+Anglický katalog `tools/en.json` a seznam `tools/protected-copy-keys.json` odpovídají vydání Orcy `v1.4.319`. Nové překlady vznikly strojově s pomocí Claude podle `STYLE.md` a zatím neprošly úplnou lidskou revizí. Chyby hlas v [issues](https://github.com/Rikopari/orca-czech/issues).
 
 ## Licence
 
