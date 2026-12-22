@@ -14,6 +14,8 @@ CHYBY (blokují commit):
 VAROVÁNÍ (k ruční kontrole):
   - různé anglické texty ve stejné komponentě se stejným překladem
   - předložka před proměnnou s názvem aplikace/služby („v {{app}}“)
+  - předložka před proměnnou s názvem počítače, serveru nebo zařízení („na {{host}}“)
+  - krátký anglický popisek s více významy („Open“ = Otevřít i Otevřený)
   - víceslovný text shodný s angličtinou
 Prověřená varování jsou v tools/lint-allow.json a nehlásí se; --write-allow je tam zapíše všechna aktuální.
 """
@@ -151,6 +153,21 @@ for k, v in cs.items():
     if PREP_RE.search(v):
         warnings["předložka před názvem aplikace/služby (skloňování, „v VS Code“)"].append((k, f"{k}: „{v[:70]}“"))
 
+# --- varování: předložka před názvem počítače --------------------------------------
+# Orca sem někdy dosadí náhradní text jako „tento počítač“, který se ve větě neskloňuje.
+HOST_RE = re.compile(r"(?<![\w{])(v|ve|s|se|z|ze|k|ke|do|na|od|u) "
+                     r"\{\{(host|hostName|hostLabel|machine|computer|server|serverName|device|deviceName)\}\}")
+for k, v in cs.items():
+    if HOST_RE.search(v):
+        warnings["předložka před názvem počítače nebo zařízení (skloňování)"].append((f"{k} = {v}", f"{k}: „{v[:70]}“"))
+
+# --- varování: krátký popisek s více významy ----------------------------------------
+AMBIGUOUS = {"open", "closed", "read", "merge", "merged", "move", "check", "view", "review", "tab", "group", "split",
+             "start", "set", "home", "present", "queue", "filter"}
+for k, v in cs.items():
+    if k in en and en[k].strip().rstrip(".…").lower() in AMBIGUOUS:
+        warnings["krátký popisek s více významy (tlačítko, stav, nebo nadpis?)"].append((f"{k} = {v}", f"{k}: „{en[k]}“ → „{v}“"))
+
 # --- varování: text shodný s angličtinou -----------------------------------------
 CODEISH = re.compile(r"[`$@{}<>=/\\;|]|^\s*(git|gh|npm|pnpm|yarn|orca|claude|codex|cd|ls)\b|--\w")
 for k, v in cs.items():
@@ -193,7 +210,7 @@ stale = sum(len(v) for v in allowed.values()) - n_allowed
 
 print(f"lint cs.json: {len(cs)} záznamů" + ("" if live else f" (Orca v {ORCA_APP} nenalezena, kontrola proti ní vynechána)"))
 report("CHYBA", errors, 20)
-report("varování", warnings, 5)
+report("varování", warnings, 30)
 n_err = sum(len(v) for v in errors.values())
 print(f"prověřená varování (tools/lint-allow.json): {n_allowed}" + (f", zastaralých položek: {stale}" if stale else ""))
 print("výsledek:", "OK" if not n_err else f"{n_err} chyb")

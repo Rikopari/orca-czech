@@ -22,6 +22,32 @@ Platí pro `locales/cs.json`. Chybějící klíče Orca zobrazí anglicky. Bezpe
 - Spojovník mezi anglickým termínem a českým slovem nepiš, česky se skloňuje: `název worktree`, `název větve`, `SSH připojení`, `titulek PR`.
 - Nezvyšuj délku zbytečně. Čeština je o 10–30 % delší, pro tlačítka a záložky volíme kratší přirozenou variantu, ale bez ztráty významu. Tvrdý limit: max(64 znaků, 4× délka angličtiny).
 
+## Vložené názvy
+
+Orca dosazuje proměnné tak, jak jsou, a nesklání je. Věta musí znít správně i s názvem v 1. pádě, včetně náhradních textů jako „tento počítač“ nebo „vzdálený server“.
+
+- Název dej do závorky, za dvojtečku nebo do 1. pádu: `Zrušeno ({{device}})`, `Nepodařilo se ověřit: {{host}}`, `{{host}} je offline`.
+- Nebo před něj přidej obecné slovo, které se skloňuje za něj: `na počítači bota {{bot}}`.
+- Předložka přímo před proměnnou (`na {{host}}`) je v pořádku, jen když se dosazuje vždy vlastní jméno, které se neskloňuje.
+- Náhradní texty samotné („this computer“) překládej v 1. pádě, zobrazují se i samostatně.
+- Rod uživatele neurčuj: ne `jsi vybral`, `abys mohl`, ale `máš vybráno`, `aby šlo`.
+
+## Krátké popisky
+
+Jednoslovná angličtina má často víc významů. Než ji přeložíš, urči podle klíče a sousedních klíčů, jestli jde o tlačítko, stav, nebo nadpis.
+
+| English | Tlačítko | Stav nebo nadpis |
+|---|---|---|
+| Open | Otevřít | Otevřený, Otevřeno |
+| Read | Číst | Přečtené |
+| Merge | Sloučit | Sloučení (sloupec) |
+| Move | Přesunout | Pohyb (nápověda ke klávesám) |
+| Check | Zkontrolovat | Kontrola |
+| View | Zobrazit | Zobrazení |
+| Review | Zkontrolovat | Review |
+| Group | Seskupit | Skupina |
+| Tab | – | Karta, klávesa `Tab`, oddělovač `Tabulátor` |
+
 ## Co se nepřekládá
 
 - Proměnné `{{name}}`, `{name}`, značky `<0>…</0>`, `<label>…</label>`, `<br/>`, entity `&amp;` – musí zůstat **přesně** stejné a ve stejném počtu. Text uvnitř párové značky přelož. Pořadí proměnných se změnit smí.

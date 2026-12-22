@@ -445,14 +445,14 @@
     "openInBotOtherHint": "Otevřít v botovi (Ctrl + kliknutí)",
     "pickAll": "Vše",
     "pickNone": "Žádné",
-    "pickRead": "Číst",
+    "pickRead": "Přečtené",
     "pickUnread": "Nepřečtené",
     "pickedCount": "Vybráno: {{count}}",
     "rowCount_few": "{{count}} položky",
     "rowCount_many": "{{count}} položky",
     "rowCount_one": "{{count}} položka",
     "rowCount_other": "{{count}} položek",
-    "rowRead": "Číst",
+    "rowRead": "Přečtené",
     "rowUnread": "Nepřečtené",
     "search": "Hledat v aktivitě",
     "searchPlaceholder": "Filtrovat aktivitu…",
@@ -1809,7 +1809,7 @@
         "3feb524d42": "Nové issue v Linearu",
         "40eaf2c27c": "Podrobnosti",
         "42a9160321": "Nepřiřazeno",
-        "443f7dd928": "Sloučit",
+        "443f7dd928": "Sloučení",
         "4826fd1ad8": "Zavřít · Esc",
         "4ac8ff2275": "Otevřít {{value0}} v Jiře",
         "4b6e40e42c": "Všechny otevřené",
@@ -3955,7 +3955,7 @@
           "delimiterAuto": "Automaticky ({{delimiter}})",
           "delimiterComma": "Čárka",
           "delimiterSemicolon": "Středník",
-          "delimiterTab": "Tab",
+          "delimiterTab": "Tabulátor",
           "rowCount_few": "{{formatted}} řádky",
           "rowCount_many": "{{formatted}} řádku",
           "rowCount_one": "{{formatted}} řádek",
@@ -6022,7 +6022,7 @@
             "370a1faf67": "Otevřít v prohlížeči",
             "3e8bb1176a": "Pro hledání issues připoj Linear v Nastavení.",
             "4bd98f1091": "Přepnout projekt?",
-            "622864b52a": "Otevřít",
+            "622864b52a": "Otevřený",
             "6859e2896c": "Zrušit",
             "6f07a18604": "Název",
             "6fad211c66": "Zavřený",
@@ -6864,14 +6864,14 @@
           "HostedReviewActions": {
             "2bfaf4379c": "Další akce: {{value0}}",
             "377269db6f": "{{value0}} znovu otevřen",
-            "38a1bccb14": "Zařadit do fronty až po #{{pr}} · PR: {{count}}",
+            "38a1bccb14": "Zařadit do fronty včetně #{{pr}} · PR: {{count}}",
             "3ce211ece6": "Znovu otevřít {{value0}}",
             "3de88351c5": "GitHub přidá tento pull request a všechny pull requesty pod ním do fronty merge.",
             "6645ac7dd1": "Znovu otevírání...",
             "73e0e1819d": "Zařazování stacku do fronty...",
             "78f5ff294c": "Tímto se znovu otevře {{value0}}.",
             "9845a71e17": "Další akce",
-            "9a41a687b7": "Zařadit do fronty až po #{{pr}} · PR: {{count}}",
+            "9a41a687b7": "Zařadit do fronty včetně #{{pr}} · PR: {{count}}",
             "a32fe6dba6": "GitHub sloučí tento pull request a všechny pull requesty pod ním ve stacku.",
             "a3d572a4de": "Tímto se uzavře {{value0}}.",
             "closeConfirm": "Zavřít",
@@ -7312,7 +7312,7 @@
             "repoAgentOverrideNote": "Tento repozitář přepisuje tvůj globální výchozí ({{global}}) a aktuálně spouští {{effective}}. Chceš-li změnit, co se tu spouští, ulož nastavení pro tento repozitář."
           },
           "SourceControlEntryContextMenu": {
-            "a1f2c8d901": "Zobrazení"
+            "a1f2c8d901": "Zobrazit"
           },
           "SourceControlTextGenerationDialog": {
             "5959da1e4d": "Uložit jen pro tento repozitář",
@@ -7388,7 +7388,7 @@
                 "a2fb3f4408": "Zobrazuje se prvních 100 úloh",
                 "a54ae21c6f": "Stav:",
                 "a6de3e5a20": "Vymazat komentáře ve frontě",
-                "a7f0c7e8d1": "Fronta",
+                "a7f0c7e8d1": "Do fronty",
                 "aa8494ae3c": "kontrola č.",
                 "actionRequiredHint": "Pro odblokování merge je potřeba ruční akce na GitHubu (např. schválení běhu).",
                 "ae8a04ef17": "Podrobnosti o souborech v konfliktu nejsou k dispozici",
@@ -7659,8 +7659,8 @@
             "pr": {
               "stack": {
                 "confirmation": {
-                  "1feef35ca4": "Sloučit až po #{{pr}}?",
-                  "541984b2eb": "Zařadit do fronty až po #{{pr}}?",
+                  "1feef35ca4": "Sloučit včetně #{{pr}}?",
+                  "541984b2eb": "Zařadit do fronty včetně #{{pr}}?",
                   "84f6f5b9eb": "Zahrnuto: {{numbers}}. ",
                   "mergeConfirm_few": "Sloučit {{count}} PR",
                   "mergeConfirm_many": "Sloučit {{count}} PR",
@@ -7687,10 +7687,10 @@
                   "6dabefd63e": "U #{{pr}} jsou požadovány změny.",
                   "c23faf74df": "#{{pr}} je potřeba aktualizovat.",
                   "f561e80968": "#{{pr}} je zablokovaný.",
-                  "mergeThroughLabel_few": "Sloučit až po #{{pr}} · {{count}} PR",
-                  "mergeThroughLabel_many": "Sloučit až po #{{pr}} · {{count}} PR",
-                  "mergeThroughLabel_one": "Sloučit až po #{{pr}} · {{count}} PR",
-                  "mergeThroughLabel_other": "Sloučit až po #{{pr}} · {{count}} PR"
+                  "mergeThroughLabel_few": "Sloučit včetně #{{pr}} · {{count}} PR",
+                  "mergeThroughLabel_many": "Sloučit včetně #{{pr}} · {{count}} PR",
+                  "mergeThroughLabel_one": "Sloučit včetně #{{pr}} · {{count}} PR",
+                  "mergeThroughLabel_other": "Sloučit včetně #{{pr}} · {{count}} PR"
                 }
               }
             },
@@ -8219,7 +8219,7 @@
         "parentPrChecks": {
           "groups": {
             "draftOrNoChecks": "Koncept / bez kontrol",
-            "merged": "Sloučený",
+            "merged": "Sloučeno",
             "needsAttention": "Vyžaduje pozornost",
             "noPr": "Žádný PR",
             "passing": "Prošlo",
@@ -8236,7 +8236,7 @@
             "draftReview": "Koncept review",
             "failingCount": "Selhává: {{value0}}",
             "mergeConflicts": "Konflikty při merge",
-            "merged": "Sloučený",
+            "merged": "Sloučeno",
             "noCheckSignal": "Žádný signál z kontrol",
             "noPrLinked": "Žádný propojený PR",
             "notFetched": "Stav zatím nenačten",
@@ -8620,8 +8620,8 @@
         },
         "BrowserLinkPlacementSetting": {
           "description": "Rozdělení otevře odkaz vedle aktuálního podokna. Karta ho otevře uvnitř.",
-          "split": "Rozdělený",
-          "tab": "Tab",
+          "split": "Rozdělení",
+          "tab": "Karta",
           "title": "Otevírat odkazy jako"
         },
         "BrowserLinkRoutingBackgroundSetting": {
@@ -15487,7 +15487,7 @@
             "226d1e7773": "Průběh",
             "251c817bdd": "Časovač",
             "2c19d1db33": "Přehrát",
-            "409528031f": "Zkontrolovat",
+            "409528031f": "Review",
             "52e3c6e2a4": "Neutrální",
             "5f9ca31a84": "Čeká",
             "6380517b10": "Vlajka",
@@ -15536,7 +15536,7 @@
               "4aeefc5996": "Připnuto",
               "5076efc3d2": "Hotovo",
               "6798dc7c94": "V review",
-              "682ed5d551": "Zavřený",
+              "682ed5d551": "Zavřené",
               "7c2f009786": "Probíhá"
             }
           }
@@ -20684,7 +20684,7 @@
       "missing": "Cílová složka už neexistuje.",
       "move": "Přesunout do složky",
       "moveCount": "Přesunout výběr do nové složky ({{count}}).",
-      "moveEmpty": "Pohyb",
+      "moveEmpty": "Přesunout",
       "moveInto": "Přesunout vybrané položky do „{{name}}“.",
       "moveSelected": "Přesunout ({{count}})",
       "name": "Název složky",
@@ -21365,7 +21365,7 @@
         "remove": "Odebrat filtr {{name}}"
       },
       "group": {
-        "closed": "Zavřený",
+        "closed": "Zavřené",
         "new": "Nové: {{count}}",
         "showMore": "Zobrazit další ({{count}})",
         "snoozed": "Odložené",
@@ -21548,7 +21548,7 @@
         "addPeopleOrGroups": "Přidat lidi nebo skupiny",
         "groupNoteMany": "Všichni ve skupinách {{groups}} se mohou ptát zmínkou @{{name}}. Nemohou mu psát přímo ani schvalovat akce.",
         "groupNoteOne": "Všichni ve skupině {{groups}} se mohou ptát zmínkou @{{name}}. Nemohou mu psát přímo ani schvalovat akce.",
-        "groupTag": "Seskupit",
+        "groupTag": "Skupina",
         "groupsHeading": "Skupiny v {{service}}",
         "loadFailedWithGroups": "Lidi nebo skupiny z {{service}} se nepodařilo načíst. Zkus to znovu.",
         "noMatchWithGroups": "Hledání „{{query}}“ neodpovídá žádná skupina ani osoba",
@@ -22186,7 +22186,7 @@
     },
     "telegram": {
       "card": {
-        "check": "Kontrola",
+        "check": "Zkontrolovat",
         "checkPrivacyFailed": "Režim soukromí Telegramu se nepodařilo zkontrolovat.",
         "conflict": "Konflikt dotazování",
         "conflictDetail": "Na {{handle}} se dotazuje jiná aplikace nebo počítač. Zastav druhé připojení a zkus to znovu.",
@@ -23485,7 +23485,7 @@
         "closed": "Zavřeno",
         "draft": "Koncept",
         "merged": "Sloučeno",
-        "open": "Otevřít"
+        "open": "Otevřeno"
       },
       "suggested": "Navrhované",
       "thisWorkspace": "Tento pracovní prostor",
@@ -24084,7 +24084,7 @@
       "retry": "Zkusit instalaci znovu",
       "settingsHint": "Najdeš také v Nastavení › Agenti",
       "stepCheck": "Kontrola",
-      "stepDownload": "Stáhnout",
+      "stepDownload": "Stažení",
       "stepUnpack": "Rozbalení",
       "stripSize": "Ke stažení {{size}} MB na počítači, na kterém tento chat běží",
       "tryAgain": "Zkusit znovu",
@@ -24324,13 +24324,13 @@
             "issue_opened": "Issue otevřeno",
             "labeled": "Přidán štítek",
             "mentioned": "Zmínka",
-            "pr_closed": "Zavřený",
+            "pr_closed": "Uzavřeno",
             "pr_conflicted": "Konflikty",
-            "pr_merged": "Sloučený",
+            "pr_merged": "Sloučeno",
             "pr_opened": "Pull request otevřen",
             "pr_pushed": "Push",
             "pr_ready": "Připraveno k review",
-            "review": "Zkontrolovat",
+            "review": "Review",
             "review_comment": "Komentář v review",
             "review_requested": "Vyžádáno review",
             "security_alert": "Bezpečnostní upozornění",
@@ -29430,7 +29430,7 @@
       "agentOwnership": "Doklad o vlastnictví agentem",
       "agentRunning": "Běží agent",
       "attached": "K terminálu je teď připojený klient. Před dalším pokusem obnov seznam.",
-      "binding": "Tab",
+      "binding": "Karta",
       "bound": "Má kartu",
       "checkingProcesses": "Kontrola procesů…",
       "checkingTabs": "Kontrola karet…",
@@ -29668,7 +29668,7 @@
   "settings": {
     "about": {
       "action": {
-        "check": "Kontrola",
+        "check": "Zkontrolovat",
         "checkForUpdates": "Zkontrolovat aktualizace",
         "checkHeldNow": "Zkontrolovat {{version}} hned. Nastavení odkladu se nezmění.",
         "restart": "Restartovat",
@@ -31081,7 +31081,7 @@
         "allTitle_many": "Přesunout {{count}} serveru do Orcy?",
         "allTitle_one": "Přesunout {{count}} server do Orcy?",
         "allTitle_other": "Přesunout {{count}} serverů do Orcy?",
-        "confirm": "Pohyb",
+        "confirm": "Přesunout",
         "line": "Přidá nebo znovu použije záznam serveru na tomto hostiteli. Orca se pokusí odebrat vhodné kopie z nastavení pro {{agents}}. Každý soubor před úpravou zazálohuje.",
         "title": "Přesunout {{name}} do Orcy?"
       },
@@ -31399,7 +31399,7 @@
         "addSecret": "Přidat tajný údaj",
         "awsNotSetup": "AWS Secrets Manager není pro tento projekt nastavený.",
         "awsSecretIdLabel": "Název nebo ARN tajného údaje",
-        "checkShort": "Kontrola",
+        "checkShort": "Zkontrolovat",
         "clearValue": "Vymazat hodnotu",
         "declaredInYaml": "Deklarováno v orca.yaml",
         "descriptionShort": "Načítají se na každém hostiteli při spuštění terminálu nebo agenta.",
@@ -32998,7 +32998,7 @@
     "noAgent": "Pro založení vlákna zvol v Nastavení dostupného výchozího agenta.",
     "noMatch": "Žádné odpovídající pracovní prostory",
     "noResume": "Tento terminálový agent neposkytl konverzaci, ve které jde pokračovat.",
-    "open": "Otevřít",
+    "open": "Otevřeno",
     "projectBadge": "Odznak projektu",
     "projectName": "Název projektu",
     "reopen": "Znovu otevřít vlákno",
@@ -33754,7 +33754,7 @@
       "distroReplacedUnreachable": "S {{distro}} se nepodařilo spojit. Spusť ji a pak znovu zvol Přesunout na hostitele.",
       "doneToast": "Projekty přesunuty na hostitele {{distro}}",
       "finishPending": "Dřívější přesun na hostitele {{distro}} je tam hotový. Orca ho tady dokončí po restartu, nebo hned přes Zkontrolovat znovu.",
-      "move": "Pohyb",
+      "move": "Přesunout",
       "moveAgain": "Přesunout znovu",
       "moveToHost": "Přesunout na hostitele",
       "pathConflict": "Přesun projektů na hostitele {{distro}} je pozastavený: {{path}} už na něm je jako jiný projekt. Jeden z nich odeber a pak zvol Zkontrolovat znovu.",
