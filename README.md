@@ -61,13 +61,18 @@ Automaticky nejde poznat, jestli je text tlačítko, nebo stav („Otevřít“ 
 
 ## Aktualizace po nové verzi Orcy
 
-1. Stáhni anglický katalog vydané verze (tag, např. `v1.4.319`) ze zdrojáků Orcy (`src/renderer/src/i18n/locales/en.json` v repozitáři `stablyai/orca`) jako `en-release.json`. Pokud chceš překládat dopředu i texty z větve main, slouč oba katalogy přes `tools/merge_en.py`. Starý `tools/en.json` a `locales/cs.json` si zkopíruj stranou.
-2. `python3 -I -X utf8 tools/update.py en-release.json`: odstraní zastaralé překlady a uloží nový zdroj. Do `tools/protected-copy-keys.json` ulož chráněné klíče vydané Orcy (v instalaci `resources/app.asar.unpacked/out/shared/plugins/languages/protected-copy-keys.json`, na macOS pod `Orca.app/Contents/Resources/`) a překlady klíčů, které se tím staly chráněnými, z `locales/cs.json` odeber.
-3. `python3 -I -X utf8 tools/reuse.py stary-en.json stary-cs.json`: doplní klíče, jejichž anglický text už jednoznačný překlad má (Orca při refaktoringu klíče často přejmenuje).
-4. `python3 -I -X utf8 tools/prep.py 1 --missing-only`: vytvoří dávku jen s novými a změněnými texty.
-5. Přelož `work/batch-00.json` do `work/out-00-01.json` (formát popisuje `tools/check_batch.py`), zkontroluj přes `python3 -I -X utf8 tools/check_batch.py 00`.
-6. `python3 -I -X utf8 tools/assemble.py --merge` a zvyš `version` v `orca-plugin.json`.
-7. `python3 -I -X utf8 tools/lint.py` a ruční kontrola v Orce (viz výše).
+1. `python3 -I -X utf8 tools/release.py prepare`: stáhne podklady nejnovějšího vydání (nebo zadaného tagu, např. `prepare v1.4.319`), odebere zastaralé a nově chráněné překlady, znovu použije jednoznačné a do `work/batch-XX.json` uloží jen texty k překladu. Staré dávky přesune do `work/archiv-…`. Overrides, kterým se změnila angličtina, zruší a vypíše.
+2. Přelož každou `work/batch-XX.json` do `work/out-XX-01.json` podle `STYLE.md` (formát popisuje `tools/check_batch.py`).
+3. `python3 -I -X utf8 tools/release.py finish`: zkontroluje dávky, složí katalog, zvýší verzi, spustí lint a do `work/pr.md` napíše přehled překladů.
+4. Ruční kontrola v Orce (viz výše), commit a tag `vX.Y.Z`. Orca instaluje podle tagu, bez něj se nová verze k uživatelům nedostane.
+
+Texty z větve main jde překládat dopředu přes `tools/merge_en.py` a `prepare vX.Y.Z --source SLOŽKA`.
+
+### Automaticky přes Hermes
+
+`tools/hermes_job.py` je denní úloha pro agenta [Hermes](https://github.com/NousResearch/hermes-agent): `gate` zjistí nové vydání a připraví dávky (když není co překládat, model se nespustí), agent je přeloží a `publish` založí PR z větve `orca-update/…`. Další vydání doplní do stejného PR, dokud není sloučený. PR se slučuje a taguje ručně.
+
+Testy skriptů: `python3 -I -X utf8 tools/test_release.py`.
 
 Ve Windows použij `python` místo `python3`.
 
@@ -75,7 +80,7 @@ Ve Windows použij `python` místo `python3`.
 
 Projekt navazuje na [tomasmarik-sys/orca-czech](https://github.com/tomasmarik-sys/orca-czech) od Tomáše Maříka (verze 0.1.2 pro Orcu 1.4.263): přebírá jeho překlad, styl i nástroje včetně historie repozitáře. Verze 0.2.0 doplňuje a aktualizuje texty pro Orcu 1.4.319.
 
-Anglický katalog `tools/en.json` a seznam `tools/protected-copy-keys.json` odpovídají vydání Orcy `v1.4.319`. Nové překlady vznikly strojově s pomocí Claude podle `STYLE.md` a zatím neprošly úplnou lidskou revizí. Chyby hlas v [issues](https://github.com/Rikopari/orca-czech/issues).
+Anglický katalog `tools/en.json` a seznam `tools/protected-copy-keys.json` odpovídají vydání Orcy `v1.4.319`. Nové překlady vznikly strojově podle `STYLE.md` a zatím neprošly úplnou lidskou revizí. Chyby hlas v [issues](https://github.com/Rikopari/orca-czech/issues).
 
 ## Licence
 
