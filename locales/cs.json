@@ -15297,9 +15297,9 @@
         },
         "hostSection": {
           "host": "Hostitel",
-          "localLinux": "Místní Linux",
-          "localMac": "Místní Mac",
-          "localWindows": "Místní Windows",
+          "localLinux": "Linux (místní)",
+          "localMac": "Mac (místní)",
+          "localWindows": "Windows (místní)",
           "thisComputer": "Tento počítač"
         },
         "importedWorktreesCardActions": {
