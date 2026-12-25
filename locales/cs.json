@@ -116,7 +116,7 @@
       "signInEllipsis": "Přihlásit se…",
       "signInGoogle": "Přihlásit se přes Google",
       "signInHelp": "Nápověda k přihlášení",
-      "signedInUnread": "agy je přihlášeno",
+      "signedInUnread": "Přihlášeno",
       "switchFailedToast": "Aktualizace účtu Antigravity selhala.",
       "switchSessions": {
         "bodyFresh": "1 relace Antigravity stále běží na účtu {{previous}}. Orca nezná její konverzaci, takže restart začne novou na účtu {{next}}. Zaneprázdněná relace přeruší práci a restartuje se hned.",
@@ -220,6 +220,8 @@
         "heldBusyOther": "Pracující relace ponechané v běhu: {{count}}.",
         "heldFreshOne": "1 relace nemá uložený chat k obnovení a zůstala běžet.",
         "heldFreshOther": "Relace bez uloženého chatu ponechané v běhu: {{count}}.",
+        "heldUnsentOne": "1 relace může obsahovat neodeslaný text, a tak zůstala na účtu {{previous}}.",
+        "heldUnsentOther": "Některé relace mohou obsahovat neodeslaný text, a tak zůstaly na účtu {{previous}} (počet: {{count}}).",
         "hostAskDescription": "Restart zastaví veškerou probíhající práci.",
         "hostAskOne": "1 relace Claude je stále na účtu {{previous}}.",
         "hostAskOther": "Relace Claude stále na účtu {{previous}}: {{count}}.",
@@ -264,6 +266,7 @@
         "sharedOther": "Relace Claude ({{count}}) zůstávají na účtu {{previous}}, protože jiné podokno má otevřenou stejnou konverzaci. Restart by mohl znovu otevřít konverzaci z jiného podokna.",
         "strandedOne": "1 relace Claude může být stále na účtu {{previous}}. Pro přepnutí ji restartuj ručně.",
         "strandedOther": "Relace Claude ({{count}}) mohou být stále na účtu {{previous}}. Pro přepnutí je restartuj ručně.",
+        "switchedElsewhere": "Účet {{previous}} byl přepnut na {{next}} z příkazového řádku nebo jiného zařízení.",
         "title": "Přepnuto na {{account}}",
         "uncheckedOne": "U 1 terminálu se nepodařilo ověřit, zda v něm běží Claude. Pokud ano, zůstane na účtu {{previous}} až do restartu.",
         "uncheckedOther": "U terminálů ({{count}}) se nepodařilo ověřit, zda v nich běží Claude. Claude, který v nich běží, zůstane na účtu {{previous}} až do restartu."
@@ -274,6 +277,7 @@
       "systemDefaultIsSavedDismiss": "Zavřít",
       "systemDefaultMissingSignIn": "Pro {{value0}} nebylo nalezeno žádné přihlášení Claude.",
       "systemDefaultNamed": "Výchozí systémový: {{value0}}",
+      "systemDefaultSignInHelp": "V novém terminálu ({{value0}}) spusť claude auth login a pak obnov využití.",
       "unnamedAccount": "Účet Claude",
       "usageSignInLabel": "Přihlásit se znovu",
       "usageSignInMessage": "K tomuto účtu je potřeba se znovu přihlásit."
@@ -303,7 +307,7 @@
       "multiple": "Aktivní: {{value0}}",
       "noWsl": "WSL není na tomto hostiteli dostupné.",
       "openBrowser": "Otevřít prohlížeč",
-      "order": "Prioritu nastavíš přetažením. Na pozastavené účty můžeš dál přepínat ručně.",
+      "order": "Když má Claude, Codex nebo Antigravity dva a více uložených účtů, prioritu nastavíš přetažením. Na pozastavené účty můžeš dál přepínat ručně.",
       "pending": "Nejdřív dokonči nebo zruš probíhající přihlášení.",
       "reapply": "Znovu použít účet",
       "refresh": "Obnovit využití Claude a Codex",
@@ -318,6 +322,10 @@
       "signInCodex": "Přihlásit se přes Codex",
       "switch": "Přepnout",
       "usageOnly": "Pouze využití"
+    },
+    "heldForUnsentText": {
+      "description": "Jeho pole pro prompt v {{workspace}} může obsahovat neodeslaný text.",
+      "title": "{{agent}} nebyl převeden na nový účet"
     },
     "hostSignIn": {
       "cancel": "Zrušit",
@@ -396,6 +404,9 @@
       "claudeWslLanesNotReset": "Účty Claude ve WSL odtud zatím nejde resetovat.",
       "codexSystemDefaultIncludingWsl": "Použít přihlášení Codex pro {{value0}} včetně WSL.",
       "systemDefaultIncludingWsl": "{{value0}} · včetně WSL"
+    },
+    "switchSessions": {
+      "notChecked": "Běžící relace agenta {{agent}} se nepodařilo zkontrolovat. Ty, které ještě běží, zůstanou na předchozím účtu, dokud je nerestartuješ."
     },
     "usageRead": {
       "failed": "Využití tohoto účtu se nepodařilo načíst",
@@ -597,7 +608,6 @@
     "updateAllCount_one": "Aktualizovat vše ({{count}})",
     "updateAllCount_other": "Aktualizovat vše ({{count}})",
     "updateAvailable": "Dostupná aktualizace",
-    "updateFailedFallback": "Aktualizace selhala.",
     "updateInstructions": "Pokyny k aktualizaci:",
     "updating": "Aktualizace…",
     "versions": "{{installed}} → {{latest}}",
@@ -818,6 +828,7 @@
     "more": "Více",
     "navigationLabel": "Navigace aplikace",
     "pageRegion": "Stránka",
+    "resources": "Zdroje",
     "signIn": "Přihlásit se",
     "toolsLabel": "Nástroje aplikace",
     "workspaces": "Pracovní prostory"
@@ -1404,8 +1415,7 @@
         "activitySubagentOne": "Běží subagent: {{value0}}",
         "activityUnnamed": "bez názvu",
         "collapseNode": "Sbalit {{value0}}",
-        "expandNode": "Rozbalit {{value0}}",
-        "workspaceSelectedCount": "{{value0}} z {{value1}}"
+        "expandNode": "Rozbalit {{value0}}"
       },
       "NativeChatResumeToast": {
         "changeInSettings": "Změnit v nastavení",
@@ -1670,6 +1680,11 @@
         "aae645d36d": "Pull request se nepodařilo sloučit",
         "acbd110867": "Načítání recenzentů",
         "ae9a38fd4a": "Odebrat recenzenta {{value0}}",
+        "approveCommentPlaceholder": "Napiš komentář (volitelné)",
+        "approveOwnUnavailable": "GitHub neumožňuje schválit vlastní pull request",
+        "approveSubmit": "Schválit pull request",
+        "approvedByYou": "Tento pull request máš schválený",
+        "approvedState": "Schváleno",
         "b936cc51a4": "Zavřený",
         "bc215fea4d": "+ Štítek",
         "c057f2fcb0": "Bez cesty k repozitáři nelze kontroly obnovit.",
@@ -1727,7 +1742,22 @@
         "resolvedCommentBy": "Vyřešený komentář od {{author}}",
         "resolvedThreadBy": "Vyřešené vlákno od {{author}}",
         "review": "Zkontrolovat",
+        "reviewApprove": "Schválit",
+        "reviewApproveNote": "Tyto změny lze sloučit.",
+        "reviewApproved": "Pull request schválen",
+        "reviewChangesRequested": "Požadovány změny",
+        "reviewComment": "Komentář",
+        "reviewCommentNote": "Zanechat zpětnou vazbu bez schválení.",
+        "reviewCommented": "Review odesláno",
+        "reviewFailed": "Review se nepodařilo odeslat",
         "reviewOnGitHub": "Zkontrolovat na GitHubu",
+        "reviewOwnVerdictUnavailable": "U vlastního pull requestu není k dispozici.",
+        "reviewPlaceholder": "Napiš komentář",
+        "reviewRequestChanges": "Požádat o změny",
+        "reviewRequestChangesNote": "Zpětná vazba, kterou je nutné vyřešit před sloučením.",
+        "reviewSubmit": "Odeslat review",
+        "reviewSubmitAction": "Napsat review",
+        "reviewSummary": "Shrnutí review",
         "statusChecksFailing_few": "{{count}} kontroly selhávají",
         "statusChecksFailing_many": "{{count}} kontroly selhává",
         "statusChecksFailing_one": "{{count}} kontrola selhává",
@@ -2696,8 +2726,10 @@
           "historyUnavailable_one": "Historie běhů není dostupná pro {{count}} automatizaci. Počty zahrnují jen dostupnou historii.",
           "historyUnavailable_other": "Historie běhů není dostupná pro {{count}} automatizací. Počty zahrnují jen dostupnou historii.",
           "host": "Hostitel",
+          "loadMore": "Načíst další běhy",
           "loading": "Načítání běhů…",
           "local": "Místní",
+          "noLoadedMatches": "V načtených bězích nic neodpovídá",
           "noRuns": "Zatím žádné běhy",
           "refresh": "Obnovit běhy",
           "remote": "Vzdálené",
@@ -2769,7 +2801,7 @@
           "missingWorkspace": "Chybí pracovní prostor",
           "moveOriginalKept": "Vytvořeno na {host}, ale původní automatizaci se nepodařilo smazat. Odeber ji na starém hostiteli.",
           "moveOriginalUnverified": "Vytvořeno na {host}, ale smazání původní automatizace se nepodařilo ověřit. Před dalším pokusem zkontroluj starého hostitele.",
-          "moved": "Automatizace přesunuta na {host}.",
+          "moved": "Automatizace přesunuta ({{host}}).",
           "newAutomation": "Nová automatizace",
           "noRunUsageYet": "Zatím žádné využití běhů",
           "ownerChanged": "Tato automatizace změnila hostitele. Obnov stránku a zkus to znovu.",
@@ -2914,9 +2946,9 @@
           "orphan": "Automatizace bez hostitele nemohou obsahovat nové. Vyber hostitele, na kterém se tato automatizace vytvoří.",
           "placeholder": "Vybrat hostitele",
           "projectMismatch": "Tento projekt na {host} není. Vyber projekt na tomto hostiteli, nebo jiného hostitele.",
-          "projectStale": "Během úprav formuláře se {host} změnil. Před uložením znovu vyber projekt.",
+          "projectStale": "Hostitel se během úprav formuláře změnil: {{host}}. Před uložením znovu vyber projekt.",
           "projectUnavailable": "Před uložením vyber dostupný projekt na tomto hostiteli.",
-          "stale": "Během úprav formuláře se {host} změnil. Před uložením ho vyber znovu.",
+          "stale": "Hostitel se během úprav formuláře změnil: {{host}}. Před uložením ho vyber znovu.",
           "storedOn": "Ukládá a plánuje {authority}.",
           "unavailable": "Tento hostitel zatím nemůže obsahovat novou automatizaci. Vyber jiného hostitele.",
           "unselected": "Vyber hostitele, který bude tuto automatizaci ukládat a plánovat.",
@@ -4047,6 +4079,8 @@
           "a10d9b8337": "Otevřít soubor",
           "c98ce191da": "Tento diff nemá soubor upravené strany, který by šel otevřít",
           "e836faacfa": "Přepnout na diff vedle sebe",
+          "executableAdded": "Právo ke spuštění přidáno",
+          "executableRemoved": "Právo ke spuštění odebráno",
           "f0fd4174b5": "Pro formátované úpravy Markdownu otevři kartu souboru"
         },
         "EditorPanelMarkdownActionsMenu": {
@@ -5039,9 +5073,9 @@
             "a2b114dad0": "rozdělí doprava ·",
             "b85eab49dd": "src/auth/session.ts",
             "c0eb94125e": "zkontrolovat hraniční případy přihlášení",
-            "ca2cfbf188": "Rozdělit terminál dolů",
+            "ca2cfbf188": "Rozdělit podokno dolů",
             "defe550fe2": "login.spec.ts",
-            "e370fa8c2b": "Rozdělit terminál doprava",
+            "e370fa8c2b": "Rozdělit podokno doprava",
             "fc84f17fe7": "Relace Codexu spuštěna"
           },
           "agent": {
@@ -5943,6 +5977,7 @@
           "remove": "Odebrat",
           "removed": "Telefon odebrán",
           "removedHere": "Odebráno z tohoto počítače",
+          "signOutUnsaved": "Orce se zatím nepodařilo telefon odhlásit, takže může dál otevírat tvoje ostatní počítače. Orca to bude dál zkoušet, ale jen dokud ji neukončíš.",
           "stillSignedIn": "Orce se zatím nepodařilo telefon odhlásit, takže může dál otevírat tvoje ostatní počítače. Orca to bude dál zkoušet.",
           "title": "Odebrat {{deviceName}}?"
         },
@@ -6578,6 +6613,8 @@
             "selectAllAgents": "Vybrat vše",
             "viewOptions": "Možnosti zobrazení",
             "viewOptionsAriaLabel": "Možnosti zobrazení historie relací",
+            "viewOptionsChanged": "Možnosti zobrazení (změněno: {{count}})",
+            "viewOptionsChangedAriaLabel": "Možnosti zobrazení historie relací (změněno oproti výchozím: {{count}})",
             "workspaceScope": "Pracovní prostor"
           },
           "AiVaultScanProgressStrip": {
@@ -6686,7 +6723,7 @@
             "openWorkingDirectory": "Otevřít pracovní adresář",
             "recoverableBadge": "Neuloženo",
             "resumeInNewCli": "Obnovit v novém terminálu",
-            "resumeInNewCliTooltipChat": "Tento chat zůstane beze změny.",
+            "resumeInNewCliTooltipChat": "Tento chat si ponechá vlastní relaci i veškerou běžící práci.",
             "resumeInNewCliTooltipFork": "Spustit novou relaci agenta v terminálu s kopií této konverzace.",
             "resumeInNewNativeChat": "Obnovit v novém chatu",
             "resumeInNewTab": "Obnovit v nové kartě",
@@ -7051,7 +7088,6 @@
             "473f18758e": "Nastavení AI pro správu verzí",
             "48a003c1b1": "Připravené",
             "48db37cca9": "Zobrazit vše",
-            "493f963029": "Změnit základní ref",
             "4b37ae99b0": "Spustit výchozího AI agenta k opravě tohoto selhání commitu",
             "4d6e1fd7f3": "Další akce",
             "4f76c0a9de": "Základní větev se musí lišit od cílové (head) větve.",
@@ -7131,10 +7167,6 @@
             "cc199ccc5f": "Další akce commitu a remote",
             "cc474e0b8c": "Poznámky",
             "ce41708855": "Zahodit vše",
-            "commitsAheadShort_few": "{{count}} napřed",
-            "commitsAheadShort_many": "{{count}} napřed",
-            "commitsAheadShort_one": "{{count}} napřed",
-            "commitsAheadShort_other": "{{count}} napřed",
             "compareBaseCommitsAhead_few": "{{count}} commity napřed před {{ref}}",
             "compareBaseCommitsAhead_many": "{{count}} commitu napřed před {{ref}}",
             "compareBaseCommitsAhead_one": "{{count}} commit napřed před {{ref}}",
@@ -7144,7 +7176,6 @@
             "compareBaseCommitsBehind_one": "{{count}} commit pozadu za {{ref}}",
             "compareBaseCommitsBehind_other": "{{count}} commitů pozadu za {{ref}}",
             "compareLoadingAgainst": "Porovnávání s {{base}}",
-            "comparingAgainstRef": "Porovnání s {{ref}}",
             "conflictCount_few": "{{count}} konflikty",
             "conflictCount_many": "{{count}} konfliktu",
             "conflictCount_one": "{{count}} konflikt",
@@ -7169,6 +7200,7 @@
             "createPrIntentPublishing": "Publikování větve…",
             "createPrIntentPushing": "Pushování commitů…",
             "createPrIntentRemoteFailed": "Vzdálenou větev se nepodařilo aktualizovat. Zkus znovu Vytvořit PR.",
+            "createPrIntentReviewStaged": "Zkontroluj připravené změny a pak znovu zkus Vytvořit PR.",
             "d13edef890": "Sbalit poznámky",
             "d172a4f068": "Hash commitu",
             "d37e68f61d": "Příprava větve na review…",
@@ -7224,12 +7256,15 @@
             "gitGraphButton": "Graf",
             "hugeRepoIgnoreAction": "Přidat do .gitignore",
             "hugeRepoIgnorePrompt": "Tento repozitář má příliš mnoho aktivních změn. Přidat „{{value0}}“ do .gitignore?",
+            "incompleteTaskIndex": "Správa verzí nemůže zobrazit všechny změny. Před commitem zmenši sadu změn a obnov zobrazení.",
             "keepDeletion": "Ponechat smazání",
             "keepFile": "Ponechat soubor",
             "loadCommitsFailed": "Commity se nepodařilo načíst",
             "locallyResolvedConflict": "Konflikt vyřešen lokálně",
             "locallyResolvedConflictOfKind": "Konflikt vyřešen lokálně ({{kind}})",
             "markResolved": "Označit jako vyřešené",
+            "memberPushSkipped": "Commitnuto lokálně. Běží jiná operace. Push proveď, až skončí.",
+            "memberReviewChanged": "Repozitář se změnil. Než to zkusíš znovu, obnov zobrazení a zkontroluj změny.",
             "noRebaseInProgress": "Neprobíhá žádný rebase",
             "noteCount_few": "{{count}} poznámky",
             "noteCount_many": "{{count}} poznámky",
@@ -7896,14 +7931,6 @@
                   "e7876a2bde": "Pro vygenerování zprávy připrav aspoň jeden soubor."
                 },
                 "completeMergeFailed": "Dokončení merge selhalo"
-              },
-              "compare": {
-                "summary": {
-                  "commitsAhead_few": "{{count}} commity napřed před {{ref}}",
-                  "commitsAhead_many": "{{count}} commitu napřed před {{ref}}",
-                  "commitsAhead_one": "{{count}} commit napřed před {{ref}}",
-                  "commitsAhead_other": "{{count}} commitů napřed před {{ref}}"
-                }
               },
               "conflict": {
                 "status": {
@@ -8625,7 +8652,8 @@
           "ade9a5bb03": ") a zúžíš tím výsledky.",
           "b468f46726": "upstream/main",
           "d166ff883d": "Aktuální",
-          "ee110e1830": "Žádný výchozí základní ref"
+          "ee110e1830": "Žádný výchozí základní ref",
+          "followingReviewBase": "Podle PR nebo MR této větve"
         },
         "BranchPrefixFeedback": {
           "64d70b156a": "Větve se budou jmenovat {{example}}",
@@ -8663,7 +8691,7 @@
           "description": "Otevírat webové odkazy v Orce. Přihlašovací stránky a {{shortcut}} používají systémový prohlížeč.",
           "descriptionBase": "Otevírat webové odkazy v Orce. Přihlašovací stránky dál používají systémový prohlížeč.",
           "shortcutMac": "⇧⌘ + kliknutí",
-          "shortcutOther": "Shift+Ctrl + kliknutí"
+          "shortcutOther": "⇧+Ctrl + kliknutí"
         },
         "BrowserLocalhostWorktreeLabelsSetting": {
           "1af20fbf51": "Štítky worktree u localhostu",
@@ -10092,7 +10120,7 @@
           "63e1783173": "Vyber výchozí chování, když je k dispozici skript nastavení.",
           "673a7fd10e": "Ověřování...",
           "6f90ebe3fd": "Spustí se před archivací nebo odebráním worktree.",
-          "787ca433ef": "Definuj jen podporované klíče: `scripts`, `setup`, `archive` a `issueCommand`.",
+          "787ca433ef": "Mezi podporované klíče nejvyšší úrovně patří {{keys}}. `setup` a `archive` umísti pod `scripts`.",
           "793dcee97d": "Kdy spustit",
           "7e4427b4a2": "pro změnu.",
           "7f78e5eea6": "Místní skripty jsou uloženy. Orca ještě kontroluje orca.yaml, než bude moci doporučit, který zdroj skriptů použít.",
@@ -10282,12 +10310,8 @@
         "RuntimeEnvironmentsPane": {
           "0c55a47480": "Název a párovací kód jsou povinné.",
           "4b5c6d7e8f": "Nebyly hlášeny žádné schopnosti",
-          "5120beaac6": "Ověřování…",
-          "62ac182a27": "Aktualizovat klienta",
           "6cb6eae14f": "Běhové prostředí se nepodařilo uložit.",
-          "86ed75bec8": "Aktualizovat server",
           "99ac81fb43": "Přepnuto na {{value0}}.",
-          "9a91c4a0eb": "Kompatibilní",
           "accessRevoked": "{{value0}} už tento počítač nepřijímá. Spáruj ho znovu pomocí nového přístupového odkazu.",
           "actionErrors": {
             "connectFailed": "Server se nepodařilo připojit.",
@@ -10298,7 +10322,6 @@
           },
           "b07070ed3c": "Není připojen žádný server",
           "b5b5114cb0": "Odebráno: {{value0}}.",
-          "c8791efc45": "Stav není k dispozici",
           "connect": "Připojit",
           "connectAccessRevoked": "{{value0}} už tento počítač nepřijímá. Připoj se a zkus to znovu.",
           "connectedNewProjectsRowMenuHint": "Připojeno k {{value0}}. Aby se tam nové projekty vytvářely automaticky, zvol v nabídce ⋯ možnost Otevírat nové projekty zde.",
@@ -11218,11 +11241,6 @@
           "yaml_title": "Importovat YAML s motivem"
         },
         "WorkspaceDirectorySetting": {
-          "1a2b3c4d5e": "Výchozí hodnota klienta",
-          "2b3c4d5e6f": "Použít pro",
-          "3c4d5e6f7a": "Přepisuje výchozí hodnotu klienta",
-          "4d5e6f7a8b": "Přebírá výchozí hodnotu klienta",
-          "5e6f7a8b9c": "Obnovit výchozí",
           "6f7a8b9cad": "Použij relativní cestu jako .orca/worktrees pro každý projekt, nebo absolutní cestu pro sdílenou složku."
         },
         "WorktreeSymlinksSection": {
@@ -11437,7 +11455,9 @@
         },
         "accountsPaneActionErrors": {
           "claudeCliNotFound": "Claude Code CLI nenalezeno. Nainstaluj Claude Code, ověř, že je `{{command}}` v proměnné {{pathVariable}} (po čerstvé instalaci restartuj Orcu), a zkus to znovu.",
+          "claudeSignInClosedEarly": "Přihlášení do Claude nebylo dokončeno",
           "claudeSignInFailed": "Přihlášení do Claude selhalo. Zkus to znovu.",
+          "codexSignInClosedEarly": "Přihlášení do Codexu nebylo dokončeno",
           "codexSignInTimedOut": "Přihlášení do Codexu trvalo příliš dlouho. Zkus to znovu.",
           "codexSignInUnavailable": "Přihlášení do Codexu je dočasně nedostupné. Zkus to znovu za minutu."
         },
@@ -11463,9 +11483,6 @@
           }
         },
         "agent-awake-copy": {
-          "lidNoteDefault": "Pokud to nastavení napájení dovolí, Orca požádá, aby zařízení zůstalo vzhůru i se zavřeným víkem.",
-          "lidNoteMac": "Zavření víka tento Mac i tak uspí.",
-          "lidNoteWindows": "Chování při zavření víka se řídí nastavením napájení tohoto zařízení.",
           "modeDescriptionDefault": "Režim agentů brání uspání, dokud agenti pracují, i se zavřeným víkem, pokud to nastavení napájení dovolí.",
           "modeDescriptionMac": "Režim agentů brání uspání při nečinnosti, dokud agenti pracují. Nech víko otevřené.",
           "modeDescriptionWindows": "Režim agentů brání uspání, dokud agenti pracují. Co se stane po zavření víka, určuje nastavení napájení.",
@@ -12326,7 +12343,7 @@
               "title": "Sdílené servery Codex"
             },
             "worktreeCardStyle": {
-              "description": "Vyber vzhled karet pracovních prostorů v postranním panelu.",
+              "description": "Vzhled karet pracovních prostorů.",
               "title": "Styl karet"
             }
           }
@@ -12746,8 +12763,9 @@
           },
           "loadFailed": "Orca nemohla načíst SSH hostitele a nedokončené přesuny. Zkus to znovu opětovným otevřením Nastavení.",
           "outcome": {
-            "chatsRunning": "Zatím neprovedeno: na tomto hostiteli běží chaty. Aktualizuj, až skončí.",
-            "chatsUncounted": "Zatím neprovedeno: server tohoto hostitele neumí říct, zda běží chaty, a aktualizace by je ukončila. Aktualizuj, až bude hostitel nečinný.",
+            "chatInterrupted": "Aktualizace by mohla přerušit „{{title}}“. Zkus to znovu, až bude chat nečinný. U starších serverů může být nutné agenta nejdřív zastavit.",
+            "chatsRunning": "Aktualizace restartuje server a mohla by přerušit chat. Zkus to znovu, až agenti skončí. Starší servery mohou počítat i nečinné chaty.",
+            "chatsUncounted": "Orca nedokázala zjistit, zda by restart přerušil nějaký chat. Zkus aktualizaci znovu, až bude tento hostitel nečinný.",
             "defaultServerRowMenu": "Neprovedeno: tento server je výchozím hostitelem pro nové projekty. Před zastavením změň výchozího hostitele v nabídce ⋯ některého serveru.",
             "deferred": "Zatím neprovedeno: server na to ještě není připravený. Zkus to později.",
             "failed": "Orca to na serveru nemohla dokončit. Zkus to znovu.",
@@ -12786,6 +12804,7 @@
             "confirmStop": "Zastavit a odebrat server",
             "deferredVersion": "Aktualizace na {{version}} odložena.",
             "forceUpdate": "Terminály běží dál a po restartu serveru se znovu připojí.",
+            "forceUpdateLegacyChats": "Současné chaty a terminály mohou běžet dál. Tento starší server by mohl přerušit zprávy odeslané během aktualizace. Další posílej, až skončí.",
             "forceUpdateUncounted": "Terminály na tomto hostiteli se nepodařilo spočítat. Aktualizace proběhne jen tehdy, když tam neběží žádný démon terminálů, a terminály spuštěné přímo serverem Orca skončí.",
             "forget": "Zapomenout…",
             "forgetDescription": "Zrušit propojení bez kontaktování hostitele. Server na něm může stále běžet.",
@@ -13449,14 +13468,12 @@
           "agentLaunchDefaults": "Vybraný hostitel ukládá výchozí nastavení, příkazy, argumenty a spouštěcí proměnné agentů.",
           "clientDefault": "Výchozí hodnota klienta",
           "hostCollectionProjectScopes": "Rozsah příkazů",
-          "hostOverride": "Přepsání hostitele",
           "projectOnThisHost": "Projekt na tomto hostiteli",
           "providerAccounts": "Hostitel, který danou integraci spravuje, uchovává její přihlašovací údaje a kontroluje její účty.",
           "providerHost": "Hostitel poskytovatele",
           "repositorySourceControlAi": "Tento projekt přebírá výchozí nastavení AI pro správu verzí z tohoto zařízení, dokud ho nepřepíšeš.",
           "sourceControlAiDefaults": "Toto zařízení sdílí recepty, prompty a výchozí nastavení review mezi hostiteli. Každý hostitel si ponechává vlastní volbu a vyhledávání modelů.",
-          "terminalQuickCommandHostCollections": "Ulož globální nebo projektové příkazy na vybraném hostiteli. Místní příkazy fungují i ve vzdálených pracovních prostorech.",
-          "workspaceDirectory": "Výchozí nastavení klienta se dědí, dokud hostitel nepotřebuje vlastní adresář pro worktree."
+          "terminalQuickCommandHostCollections": "Ulož globální nebo projektové příkazy na vybraném hostiteli. Místní příkazy fungují i ve vzdálených pracovních prostorech."
         },
         "shareSkills": {
           "57e360b791": "Spravovat ve skillech",
@@ -13628,6 +13645,7 @@
           "refusedBlockedReason": "Orca na tomto hostiteli ještě není nastavená. {{reason}}",
           "refusedLeaveBehind": "Některé uložené položky tohoto hostitele nelze přesunout na jeho server Orca: {{items}}. Volba Přesto přesunout hostitele připojí a ponechá je na tomto počítači.",
           "refusedLeaveBehindUnnamed": "Některé uložené položky tohoto hostitele nelze přesunout na jeho server Orca. Volba Přesto přesunout hostitele připojí a ponechá je na tomto počítači.",
+          "runtimeMissingLibrary": "Na tomto hostiteli chybí systémová knihovna, kterou server Orcy potřebuje, obvykle libstdc++. Nainstaluj ji na hostiteli (Alpine: apk add libstdc++; Debian nebo Ubuntu: apt install libstdc++6) a pak se připoj znovu.",
           "runtimeNoexec": "Tento hostitel nepovoluje spouštět programy z ~/.orca-remote, takže tam Orca nemůže spustit svůj server. Obvykle to znamená, že domovská složka je připojená s volbou noexec. Požádej správce hostitele, aby tam spouštění programů povolil, a pak se znovu připoj.",
           "setupContactLost": "Orca během nastavování serveru ztratila spojení s tímto hostitelem. Na hostiteli nebylo nic zastaveno. Pro pokračování se znovu připoj.",
           "setupFreeHostSpace": "Na tomto hostiteli není dost volného místa na disku, aby si Orca při spouštění serveru ponechala zálohu jeho dat. Uvolni místo na hostiteli a pak se znovu připoj.",
@@ -14275,6 +14293,7 @@
           "c7b9f94456": "Vytvořit nový projekt",
           "folder": "Složka",
           "gitRequiredForGitRepo": "Git repozitář vyžaduje Git. Zvol Složku a vytvoř projekt bez Gitu.",
+          "insideGitRepo": "Toto umístění je v Git repozitáři {{repo}}. Projekt bude samostatný repozitář vnořený uvnitř. Pokud ho chceš vytvořit bez vlastního repozitáře, zvol Složka.",
           "projectType": "Typ projektu"
         },
         "AddRepoHostSelector": {
@@ -14905,7 +14924,9 @@
           "e3f4a5b6c7": "{{value0}} odpovídá více stavů workflow v Linearu.",
           "e9f0a1b2c3": "Selhalo: {{value0}}",
           "f0a1b2c3d4": "Issue {{value0}} v Linearu přeskočeno: tento pracovní prostor je na více hostitelích.",
-          "f4a5b6c7d8": "Issue {{value0}} v Linearu se nepodařilo aktualizovat."
+          "f4a5b6c7d8": "Issue {{value0}} v Linearu se nepodařilo aktualizovat.",
+          "statusDropPartiallyRefused": "Některé pracovní prostory nemohou použít stav z jiného hostitele.",
+          "statusDropRefused": "Tento stav patří jinému hostiteli."
         },
         "WorkspaceKanbanDrawerHeader": {
           "c6a77ab0f4": "Nástěnka pracovních prostorů",
@@ -14941,12 +14962,15 @@
           "87d24a0c2f": "Synchronizovat stav nástěnky a issue",
           "8ce44af9a8": "Přejmenovat {{value0}}",
           "b45b350eb0": "Přesunout {{value0}} doleva",
+          "hostManagedStatuses": "Stavy spravované hostitelem",
+          "hostManagedStatusesReadOnly": "Tady jen pro čtení. Tyto stavy upravíš na jejich spárovaných hostitelích.",
           "moveStatusRight": "Přesunout {{value0}} doprava"
         },
         "WorkspaceKanbanStatusLane": {
           "2df01a03ff": "Žádné shody",
           "3611d1ae7f": "Změnit šířku sloupců nástěnky pracovních prostorů",
           "8ad104642b": "Prázdné",
+          "hostManagedReadOnly": "Tady jen pro čtení. Tento stav upravíš na spárovaném hostiteli.",
           "newWorkspaceIn": "Nový pracovní prostor ve stavu {{status}}"
         },
         "WorkspaceStatusAppearancePopover": {
@@ -15359,7 +15383,6 @@
           "title": "Řazení změněno na ruční"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "Externí worktree se nepodařilo ponechat skryté. Zkus to znovu.",
           "b7e4d1a062": "Externí worktree se nepodařilo importovat. Zkus to znovu.",
           "c94f0b3a15": "Externí worktree se nepodařilo trvale skrýt. Zkus to znovu."
         },
@@ -15542,9 +15565,6 @@
         },
         "workspaceKanbanStatus": {
           "defaultLabel": "Stav {{number}}"
-        },
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "Nový pracovní prostor ve stavu {{status}}"
         },
         "worktree": {
           "card": {
@@ -15824,6 +15844,7 @@
           "contentsUnavailable": "Obsah odkazu se nepodařilo načíst.",
           "deleteFailed": "Orca to nemohla smazat z cloudu.",
           "deletePackage": "Smazat z cloudu",
+          "deleteWithLinks": "Smazat se všemi odkazy",
           "deleted": "Smazáno z cloudu",
           "loading": "Načítání obsahu…",
           "moreActions": "Další akce pro {{name}}"
@@ -16463,9 +16484,8 @@
             "tooltipOn": "Neuspávat počítač: Zapnuto"
           },
           "InlineUsageBars": {
-            "now": "teď",
-            "resetsIn": "reset za {{duration}}",
-            "resetsNow": "reset teď"
+            "resetAt": "reset v {{time}}",
+            "resetsIn": "reset za {{duration}}"
           },
           "NativeChatResumeStatusSegment": {
             "chatsFailedLabel_few": "{{count}} agenty se nepodařilo obnovit",
@@ -16503,8 +16523,10 @@
             "e6234bcc17": "Nahrání vlastního mazlíčka vyžaduje úplný restart aplikace (nestačí znovu načíst).",
             "ed176ad68f": "Importovat balíček .codex-pet…",
             "f395c9a685": "Soubor se nepodařilo importovat",
+            "outsideUnavailable": "Ne na Waylandu",
             "petFallbackLabel": "Mazlíček",
-            "petHiddenLabel": "{{pet}} skryt"
+            "petHiddenLabel": "{{pet}} skryt",
+            "showOutsideWindow": "Zobrazit mimo okno Orcy"
           },
           "PortsStatusSegment": {
             "2b84c4d11f": "Pracovní prostor: {{value0}} · externí: {{value1}}",
@@ -16819,6 +16841,7 @@
             "apiSpendTokens": "{{tokens}} tok.",
             "compact": "Kompaktní",
             "detailed": "Podrobné",
+            "earlierReading": "Dřívější údaj z {{time}}",
             "loadingUsage": "Načítání využití…",
             "modelWeeklyLimit": "Týdenní limit {{model}}: {{usage}}",
             "noUsageData": "Žádné údaje o využití",
@@ -16827,8 +16850,8 @@
             "openDetails": "Otevřít podrobnosti využití",
             "refreshProvider": "Obnovit využití {{provider}}",
             "refreshing": "Obnovování…",
+            "resetAt": "Reset v {{time}}",
             "resetsIn": "Reset za {{duration}}",
-            "resetsNow": "Reset teď",
             "title": "Využití",
             "usageDetails": "Podrobnosti a historie využití",
             "usageUnavailable": "Využití není k dispozici",
@@ -17093,6 +17116,11 @@
                 "message": "Na počítači, kde běží Orca, spusť v terminálu vibe, počkej na jeho start a pak zkus využití načíst znovu."
               }
             },
+            "muse": {
+              "notReported": {
+                "label": "V tomto okně zatím žádné využití"
+              }
+            },
             "notYetUpdated": "Zatím neaktualizováno",
             "rateLimitResetsAvailable_few": "K dispozici {{count}} resety",
             "rateLimitResetsAvailable_many": "K dispozici {{count}} resetu",
@@ -17285,8 +17313,8 @@
             "be905e9b0a": "Zelená",
             "c2d8b0991f": "Fialová",
             "cb3eadefd2": "Modrá",
-            "splitTerminalDown": "Rozdělit terminál dolů",
-            "splitTerminalRight": "Rozdělit terminál doprava"
+            "splitTerminalDown": "Rozdělit podokno dolů",
+            "splitTerminalRight": "Rozdělit podokno doprava"
           },
           "TabBar": {
             "1a8af49530": "Příkazový řádek",
@@ -17615,23 +17643,21 @@
             "9d25de2920": "Vytvořit fork"
           },
           "TerminalContextMenu": {
-            "06c2b0f043": "Vyrovnat velikosti podoken",
+            "06c2b0f043": "Vyrovnat podokna",
             "0a82b0608c": "Přidat rychlý příkaz…",
             "0a917b591a": "Vložit",
             "15dd899676": "Přidat do {{value0}}…",
-            "20e565d865": "Rozdělit terminál doprava",
+            "20e565d865": "Rozdělit podokno doprava",
             "2cf85a6a55": "Kopírovat ID podokna",
-            "39809d152f": "Nastavit titulek…",
             "3ce594a4a0": "Globální",
-            "8a7ddb8b8a": "Forknout relaci agenta…",
+            "8a7ddb8b8a": "Forknout agenta",
             "8c17d6786d": "Zavřít podokno",
             "925f49f210": "Rozbalit podokno",
             "9528a65ef8": "Žádné rychlé příkazy",
-            "98bccf4fa2": "Rozdělit terminál dolů",
+            "98bccf4fa2": "Rozdělit podokno dolů",
             "b4cdd9314e": "Vymazat obrazovku",
             "c2f0b72b8d": "Vložit",
             "cff67afad1": "Kopírovat kontext",
-            "clearPaneTitle": "Vymazat titulek podokna",
             "copyTerminalId": "Kopírovat ID terminálu",
             "df766809e0": "Sbalit podokno",
             "ec85df5914": "Rychlé příkazy",
@@ -17706,8 +17732,11 @@
             "capacityDetail": "Git Bash dosáhl limitu 128 konzolí. Zavři nepoužívané terminály Git Bash a pak tento terminál restartuj.",
             "capacityTitle": "Dosažen limit konzolí Git Bash",
             "close": "Zavřít",
+            "dismiss": "Zavřít",
             "endedDetail": "Terminál už neběží.",
             "failedTitle": "Terminál byl ukončen",
+            "inputClosedDetail": "Jeho program možná stále běží, ale psaní už se k němu nedostane. Restart tento program ukončí a otevře tu nový terminál.",
+            "inputClosedTitle": "Terminál přestal přijímat vstup",
             "restart": "Restartovat"
           },
           "TerminalQuickCommandsSubmenu": {
@@ -18398,25 +18427,7 @@
           "qoder_label": "Qoder CLI",
           "reasonix_label": "Reasonix",
           "zcode_label": "ZCode"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "0f116999f1": "Před nastavením restartuj shell nebo přidej adresář Orca CLI do PATH.",
-              "15cbedc3e3": "Před nastavením skillů agenta nainstaluj Orca CLI.",
-              "2db0bd7515": "Registrace Orca CLI není k dispozici",
-              "79371593b0": "Orca CLI zatím není v PATH vidět",
-              "8d6eedf97e": "Orca CLI se nepodařilo zaregistrovat v PATH.",
-              "e99d7dc36f": "Registrace Orca CLI vyžaduje pozornost",
-              "refreshCliRegistration": "Obnov stav registrace CLI a zkus to znovu.",
-              "windowsPathUnknown": "Orca nemohla zkontrolovat tvou uživatelskou PATH ve Windows"
-            }
-          }
         }
-      },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "Schval systémovou výzvu, aby příprava skillů mohla používat příkaz Orca CLI.",
-        "registrationToastTitle": "Orca potřebuje zaregistrovat své CLI v PATH."
       },
       "aiVaultResumeRefusal": {
         "openInChat": "Tato konverzace {{value0}} je otevřená v chatu. Pro otevření obnov historii relací.",
@@ -18787,9 +18798,7 @@
         "file": {
           "manager": {
             "label": {
-              "57b632c0bd": "Otevřít v ",
               "8247848395": "Správce souborů",
-              "85cc2c844c": "Otevřít v aplikaci {{name}}",
               "eb052ab0f6": "Finder",
               "f2aa906c95": "Průzkumník souborů"
             }
@@ -18893,6 +18902,7 @@
       },
       "rateLimits": {
         "errors": {
+          "antigravityAccountUnconfirmed": "Využití Antigravity není k dispozici. Orca nedokázala ověřit, ke kterému účtu patří. Zkus využití obnovit.",
           "antigravityAgyReported": "Využití Antigravity není dostupné. Hlášení agy: {{detail}}",
           "antigravityAgyReportedExit": "Využití Antigravity není dostupné. Hlášení agy (kód {{code}}): {{detail}}",
           "antigravityCliStartFailed": "Využití Antigravity není dostupné. Antigravity CLI se nepodařilo spustit: {{error}}.",
@@ -18987,6 +18997,7 @@
           "museAllowanceNotReported": "Využití Muse není dostupné. Muse nenahlásil příděl předplatného.",
           "museApiKeySignIn": "Využití Muse není dostupné. Muse je přihlášený API klíčem, ne předplatným.",
           "museNoAllowance": "Využití Muse není dostupné. Tento účet nemá příděl předplatného Muse.",
+          "museUsageNotReported": "Muse v tomto okně zatím nenahlásil využití. Zobrazí se po dalším použití Muse.",
           "noCredentials": "Žádné přihlašovací údaje",
           "noSubscriptionApiKeyBilling": "Žádné předplatné – účtování přes API klíč",
           "opencodeConsoleSignInRejected": "OpenCode Console odmítla uložené přihlášení. Otevři OpenCode a spusť /connect, nebo přidej klíč OpenCode Go v Nastavení.",
@@ -19393,6 +19404,7 @@
           "8bb3ad7935": "Projekt přidán",
           "90d129b48b": "Složka přidána",
           "a8e4b3af5b": "Projekt už je přidaný",
+          "actionNotLoaded": "Zkus to znovu. Pokud to nepomůže, restartuj Orcu.",
           "b7e14472ae": "Složku se nepodařilo přidat",
           "c6e022ddfc": "Projekt se nepodařilo přidat",
           "e649269645": "Pro zadání cesty na vybraném hostiteli použij Přidat projekt.",
@@ -19465,6 +19477,8 @@
             "gitStatusUnavailable": "Orca nemohla zkontrolovat stav Gitu tohoto pracovního prostoru. Zkus to znovu, nebo ho smaž z postranního panelu či seznamu projektů daného hostitele.",
             "gitStatusUnavailableOlderPeer": "Orca nedokázala přiřadit tuto chybu stavu Gitu k hostiteli. Aktualizuj starší připojený protějšek, nebo pracovní prostor smaž z postranního panelu či seznamu projektů daného hostitele.",
             "hostCollision": "Chyba: tento pracovní prostor existuje na více hostitelích ve stejné cestě",
+            "hostCollisionUpdateNamedServer": "Tento pracovní prostor existuje na více hostitelích se stejnou cestou. Aby ho šlo bezpečně odebrat, aktualizuj Orcu na serveru ({{server}}).",
+            "hostCollisionUpdateServer": "Tento pracovní prostor existuje na více hostitelích se stejnou cestou. Aby ho šlo bezpečně odebrat, aktualizuj Orcu na spárovaném serveru.",
             "hostUnresolved": "Orca nedokáže určit, kterému hostiteli tento pracovní prostor patří. Obnov projekty a zkontroluj ho znovu."
           }
         },
@@ -19780,6 +19794,7 @@
       "agentNoCompletion": "Agent automatizace nenahlásil dokončení.",
       "agentNoResultWithin6h": "{{agent}} do 6 hodin nenahlásil výsledek. Před dalším spuštěním otevři chat.",
       "agentResultNotRecorded": "Orca se restartovala dřív, než se výsledek tohoto běhu zaznamenal. Jak skončil, zjistíš v chatu agenta {{agent}}.",
+      "agentStoppedOnError": "{{agent}} se zastavil kvůli chybě dřív, než tento běh dokončil.",
       "agentStoppedReporting": "{{agent}} přestal hlásit výsledek tohoto běhu. Před dalším spuštěním otevři chat.",
       "agentUnconfirmedAfterRestart": "{{agent}} po restartu Orcy nedokázal tento běh potvrdit. Před dalším spuštěním otevři jeho pracovní prostor.",
       "automationChanged": "Automatizace se změnila dřív, než se tento běh mohl spustit.",
@@ -19810,6 +19825,7 @@
       "noDispatchHost": "Pro spuštění automatizace nebylo dostupné žádné okno Orcy.",
       "noRunnableHost": "Tato automatizace nemá hostitele, na kterém by běžela.",
       "precheckDidNotExit": "Předběžná kontrola neskončila do {{seconds}} s.",
+      "precheckExitLine": "Kód {{exitCode}} · {{line}}",
       "projectPathChanged": "Cesta k projektu na vybraném hostiteli automatizace se změnila.",
       "projectSetupMissing": "Projekt už na vybraném hostiteli automatizace není nastavený.",
       "projectSetupState": {
@@ -20253,6 +20269,10 @@
       "moreMatches_many": "Ještě {{count}} shody. Pro zúžení zadej delší část názvu.",
       "moreMatches_one": "Ještě {{count}} shoda. Pro zúžení zadej delší část názvu.",
       "moreMatches_other": "Ještě {{count}} shod. Pro zúžení zadej delší část názvu.",
+      "moreRuns_few": "{{count}} další běhy",
+      "moreRuns_many": "{{count}} dalšího běhu",
+      "moreRuns_one": "{{count}} další běh",
+      "moreRuns_other": "{{count}} dalších běhů",
       "needsYou": "Čeká na tebe",
       "needsYouCount": "Čeká na tebe: {{count}}",
       "newTag": "Nové",
@@ -20709,6 +20729,7 @@
       "explain": "Měj související boty a skupinové chaty v postranním panelu pohromadě.",
       "find": "Hledat boty a skupinové chaty",
       "formats": "PNG, JPEG nebo WebP, nejvýš 10 MB",
+      "hiddenByHost": "{{name}} skrývá filtr Hostitelé.",
       "icon": "Změnit ikonu",
       "imageError": "Tento obrázek se nepodařilo načíst. Zkus jiný soubor.",
       "incomplete": "Některá čekající rozhodnutí se nepodařilo načíst.",
@@ -21063,6 +21084,7 @@
       "newThread": "Nové vlákno ve skupině {{name}}",
       "newThreadHint": "začne od nuly",
       "newThreadTab": "Nové vlákno",
+      "noBotAsked": "Nikdo z botů nebyl osloven. Zmiň některého přes @Jméno nebo změň Odpovědi.",
       "notStarted": "Nezahájeno",
       "onlyWhenMentioned": "Jen při zmínce",
       "pairedComputersOnly": "Do skupin jde přidávat jen boty ze spárovaných počítačů.",
@@ -21374,6 +21396,7 @@
         "replyOrPick": "Odpověz nebo vyber možnost",
         "replyTo": "Odpovědět {{name}}…",
         "replyingTo": "Odpověď na:",
+        "replyingToSelected": "Vybráno „Odpověď na“. Dalším stiskem Backspace ji skryješ.",
         "replyingToShow": "Odpověď na: {{question}}. Zobrazit otázku",
         "showLess": "Zobrazit méně",
         "showQuestion": "Zobrazit otázku",
@@ -21415,6 +21438,7 @@
       "group": {
         "closed": "Zavřené",
         "new": "Nové: {{count}}",
+        "showFewer": "Zobrazit méně",
         "showMore": "Zobrazit další ({{count}})",
         "snoozed": "Odložené",
         "stale": "Zastaralé"
@@ -21665,7 +21689,6 @@
       "open": "Otevřít",
       "openRun": "Otevřít běh",
       "pairedAsk": "{{from}} chce poslat zprávu {{name}}",
-      "pairedAskThisServer": "tomto serveru",
       "pairedServerAccess": "Nechat agenty na {{server}} psát zdejším botům?",
       "permission": "Vyžadováno oprávnění",
       "permissionTool": "Oprávnění · {{tool}}",
@@ -21852,7 +21875,8 @@
       "sortRecent": "Nedávné",
       "sortSmart": "Aktivita agentů",
       "sortSmartDescription": "Nejdřív boti, kteří tě potřebují, pak podle poslední aktivity.",
-      "title": "Možnosti botů"
+      "title": "Možnosti botů",
+      "workerDisplay": "Zobrazení pracovníků"
     },
     "page": {
       "serverDownBody": "Ověř, že na hostiteli {{host}} běží Orca, a připoj se znovu.",
@@ -21946,6 +21970,13 @@
       "viewing": "Prohlížíš si pracovní prostor: {{name}}",
       "youOwner": "Ty · vlastník"
     },
+    "pins": {
+      "also": "Také připnuté:",
+      "last": "Poslední čekající rozhodnutí",
+      "position": "{{name}}, {{at}} z {{count}}",
+      "removed": "Odepnuto: {{name}}",
+      "saveFailed": "Připnutí se na tomto zařízení nepodařilo uložit."
+    },
     "row": {
       "connecting": "Připojování…",
       "copyPath": "Kopírovat cestu",
@@ -21954,6 +21985,7 @@
       "deleteDescription": "Jeho složka zůstane v {{path}}, i s duší a pamětí.",
       "deleteTitle": "Smazat {{name}}?",
       "disconnected": "Odpojeno",
+      "hostFull": "Dosažen limit připojení",
       "idle": "Nečinný",
       "markRead": "Označit jako přečtené",
       "markUnread": "Označit jako nepřečtené",
@@ -22795,7 +22827,9 @@
         "denied": "Přístup nebyl povolen.",
         "desktopOnly": "Přihlas se z Orcy na {{host}}.",
         "expired": "Platnost přihlášení vypršela. Zkus to znovu.",
+        "noKeyring": "Tento počítač nemá systémovou klíčenku, takže tu Orca nemůže uložit přihlášení.",
         "noTool": "Tento bot už tento nástroj nemá.",
+        "privateSignInServer": "Přihlašovací server této aplikace, {{origin}}, je na privátní adrese. U aplikace na veřejné adrese to Orca blokuje.",
         "unavailable": "S touto aplikací se nejde spojit. Zkontroluj adresu a zkus to znovu.",
         "unsupported": "Tato aplikace zatím není podporovaná."
       }
@@ -23079,15 +23113,14 @@
       "busy": "Bot se už mezi okny přesouvá.",
       "failed": "Bota se nepodařilo otevřít v novém okně.",
       "moveBackFailed": "Bota se nepodařilo přesunout zpět do hlavního okna.",
-      "moveBackToMainWindow": "Přesunout zpět do hlavního okna",
       "notFound": "Bot už není dostupný.",
       "openCountInNewWindow_few": "Otevřít {{count}} boty v novém okně",
       "openCountInNewWindow_many": "Otevřít {{count}} bota v novém okně",
       "openCountInNewWindow_one": "Otevřít {{count}} bota v novém okně",
-      "openCountInNewWindow_other": "Otevřít {{count}} botů v novém okně"
+      "openCountInNewWindow_other": "Otevřít {{count}} botů v novém okně",
+      "openItemsInNewWindow": "Otevřít v novém okně ({{count}})"
     },
     "workspaces": {
-      "botHeader": "Bot",
       "heading": "Pracovní prostory · {{total}}",
       "hideBotWorkspaces": "Skrýt pracovní prostory botů",
       "hideBotWorkspacesAria": "Zobrazovat pracovní prostory bota, vytvořené i převzaté, jen pod botem, ne v jejich projektu",
@@ -23414,6 +23447,7 @@
       "cookiesUndecryptable_many": "{{count}} souboru cookie se nepodařilo dešifrovat. Ověř, že je prohlížeč úplně zavřený.",
       "cookiesUndecryptable_one": "{{count}} soubor cookie se nepodařilo dešifrovat. Ověř, že je prohlížeč úplně zavřený.",
       "cookiesUndecryptable_other": "{{count}} souborů cookie se nepodařilo dešifrovat. Ověř, že je prohlížeč úplně zavřený.",
+      "detectFailed": "Nainstalované prohlížeče se nepodařilo vyhledat.",
       "detectingBrowsers": "Hledání nainstalovaných prohlížečů…",
       "done": "Hotovo",
       "extensions": {
@@ -23774,6 +23808,10 @@
         "rerunPermissionDenied": "K opětovnému spuštění kontrol v tomto repozitáři nemáš oprávnění. Zkontroluj rozsahy (scopes) svého tokenu GitHub.",
         "rerunRejected": "Kontroly nelze znovu spustit – {{detail}}",
         "rerunTargetNotFound": "Prostředek GitHubu k opětovnému spuštění nebyl nalezen – možná vypršel nebo byl smazán.",
+        "reviewBodyRequired": "Pro odeslání tohoto review napiš komentář.",
+        "reviewHeadChanged": "Před odesláním obnov pull request a zkontroluj jeho poslední commit.",
+        "reviewOwnPullRequest": "GitHub neumožňuje schválit vlastní pull request ani u něj požádat o změny.",
+        "reviewPendingElsewhere": "Na GitHubu máš k tomuto pull requestu rozpracované review. Nejdřív ho tam odešli nebo zahoď.",
         "reviewerRequired": "Zadej alespoň jednoho recenzenta",
         "stackAutoMergeUnsupported": "GitHub nepodporuje auto-merge pro stacked pull requesty.",
         "stackMergeInvalidResponse": "GitHub vrátil neplatnou odpověď na merge stacku.",
@@ -24021,6 +24059,25 @@
     "editor": {
       "formatOnSave": {
         "failed": "{{file}} se nepodařilo naformátovat. Ukládá se bez formátování: {{reason}}"
+      }
+    },
+    "emulatorPane": {
+      "drop": {
+        "addedCount": "Přidané soubory: {{count}}",
+        "addedCount_few": "Přidány {{count}} soubory",
+        "addedCount_many": "Přidáno {{count}} souboru",
+        "addedCount_one": "Přidán {{count}} soubor",
+        "addedCount_other": "Přidáno {{count}} souborů",
+        "addedToPhotos": "{{name}} přidáno do Fotek",
+        "adding": "Přidávání do zařízení ({{device}})…",
+        "addingFile": "Přidávání {{name}}…",
+        "addingFileOfMany": "Přidávání {{name}}… ({{position}} z {{total}})",
+        "installed": "Nainstalováno: {{name}}",
+        "moreFailures": "…a další: {{count}}",
+        "otherComputer": "Tyto soubory jsou na jiném počítači než toto zařízení, takže je nejde přidat.",
+        "savedToDownloads": "{{name}} uloženo do Stažených souborů",
+        "serverCannotReceive": "Soubory se nepodařilo zkopírovat na počítač, na kterém běží toto zařízení. Pracovní prostory na SSH hostiteli nejsou podporované.",
+        "unknownSource": "Tyto soubory přidáš přetažením z průzkumníku souborů."
       }
     },
     "integrations": {
@@ -24417,88 +24474,25 @@
       "backgroundTasks": {
         "agent": "Agent na pozadí",
         "command": "Příkaz na pozadí",
-        "countAgents_few": "{{count}} agenti",
-        "countAgents_many": "{{count}} agenta",
-        "countAgents_one": "{{count}} agent",
-        "countAgents_other": "{{count}} agentů",
-        "countMonitors_few": "{{count}} monitory",
-        "countMonitors_many": "{{count}} monitoru",
-        "countMonitors_one": "{{count}} monitor",
-        "countMonitors_other": "{{count}} monitorů",
-        "countShellCommandOne": "1 příkaz shellu",
-        "countShell_few": "{{count}} shelly",
-        "countShell_many": "{{count}} shellu",
-        "countShell_one": "{{count}} shell",
-        "countShell_other": "{{count}} shellů",
-        "countTasks_few": "{{count}} úlohy",
-        "countTasks_many": "{{count}} úlohy",
-        "countTasks_one": "{{count}} úloha",
-        "countTasks_other": "{{count}} úloh",
-        "countWorkflows_few": "{{count}} workflow",
-        "countWorkflows_many": "{{count}} workflow",
-        "countWorkflows_one": "{{count}} workflow",
-        "countWorkflows_other": "{{count}} workflow",
         "detailsUnavailable": "Podrobnosti úloh nejsou pro tuto relaci k dispozici.",
         "groupAgents": "Agenti",
         "groupMonitors": "Monitory",
         "groupShell": "Shell",
         "groupTasks": "Úlohy",
         "groupWorkflows": "Pracovní postupy",
-        "headerTotal": "Úlohy na pozadí: {{value0}}",
-        "headerTotal_few": "{{count}} úlohy na pozadí",
-        "headerTotal_many": "{{count}} úlohy na pozadí",
-        "headerTotal_one": "{{count}} úloha na pozadí",
-        "headerTotal_other": "{{count}} úloh na pozadí",
         "monitor": "Monitor na pozadí",
-        "monitoring": "Sledování úloh na pozadí",
         "openAgent": "Otevřít {{value0}}",
         "outputFile": "Výstup: {{value0}}",
         "reasonBlocked": "selhalo",
         "reasonWaiting": "čeká na schválení",
         "stateBlocked": "blokováno",
-        "stateBlockedCount": "Blokováno: {{value0}}",
-        "stateBlockedCount_few": "{{value0}} blokované",
-        "stateBlockedCount_many": "{{value0}} blokované",
-        "stateBlockedCount_one": "{{value0}} blokovaná",
-        "stateBlockedCount_other": "{{value0}} blokovaných",
         "stateDone": "hotovo",
-        "stateDoneCount": "Hotovo: {{value0}}",
-        "stateDoneCount_few": "{{value0}} hotové",
-        "stateDoneCount_many": "{{value0}} hotové",
-        "stateDoneCount_one": "{{value0}} hotová",
-        "stateDoneCount_other": "{{value0}} hotových",
         "stateIdle": "zastaveno",
-        "stateIdleCount": "Zastaveno: {{value0}}",
-        "stateIdleCount_few": "{{value0}} zastavené",
-        "stateIdleCount_many": "{{value0}} zastavené",
-        "stateIdleCount_one": "{{value0}} zastavená",
-        "stateIdleCount_other": "{{value0}} zastavených",
         "stateMonitoring": "monitoruje",
-        "stateMonitoringCount": "Monitoruje: {{value0}}",
-        "stateMonitoringCount_few": "{{value0}} monitorují",
-        "stateMonitoringCount_many": "{{value0}} monitoruje",
-        "stateMonitoringCount_one": "{{value0}} monitoruje",
-        "stateMonitoringCount_other": "{{value0}} monitoruje",
         "stateUnverifiable": "stav nedostupný",
-        "stateUnverifiableCount": "Bez dostupného stavu: {{value0}}",
-        "stateUnverifiableCount_few": "{{value0}} bez dostupného stavu",
-        "stateUnverifiableCount_many": "{{value0}} bez dostupného stavu",
-        "stateUnverifiableCount_one": "{{value0}} bez dostupného stavu",
-        "stateUnverifiableCount_other": "{{value0}} bez dostupného stavu",
         "stateWaiting": "čeká",
-        "stateWaitingCount": "Čeká: {{value0}}",
-        "stateWaitingCount_few": "{{value0}} čekají",
-        "stateWaitingCount_many": "{{value0}} čeká",
-        "stateWaitingCount_one": "{{value0}} čeká",
-        "stateWaitingCount_other": "{{value0}} čeká",
         "stateWorking": "pracuje",
-        "stateWorkingCount": "Pracuje: {{value0}}",
-        "stateWorkingCount_few": "{{value0}} pracují",
-        "stateWorkingCount_many": "{{value0}} pracuje",
-        "stateWorkingCount_one": "{{value0}} pracuje",
-        "stateWorkingCount_other": "{{value0}} pracuje",
         "stop": "Zastavit",
-        "stopAll": "Zastavit úlohy na pozadí",
         "stopTask": "Zastavit {{value0}}",
         "task": "Úloha na pozadí",
         "workflow": "Workflow na pozadí"
@@ -24582,6 +24576,8 @@
         "orcaPluginAuthoring": "Vytváří, ladí, testuje a zveřejňuje pluginy Orcy od začátku do konce: motivy aplikace, terminálu a ikon, syntaxe, jazykové balíčky, vlastní editory, postranní panely v HTML nebo z komponent TSX, příkazy palety a zkratky a příkazy workerů Node reagující na události pracovních prostorů a agentů. Použij, když uživatel chce plugin Orcy vytvořit, změnit, opravit nebo vydat, přidat do Orcy panel, příkaz, motiv, editor či jazyk, nebo pracuje ve složce s orca-plugin.json. `orca-cli` použij jen k vypsání, zapnutí nebo vypnutí už nainstalovaných pluginů."
       },
       "cardKindHidden": {
+        "behaviorFailed": "To se nepodařilo uložit. Vypnout to můžeš v Nastavení > Chatové rozhraní > Chování.",
+        "behaviorSettingsLink": "Nastavení > Chatové rozhraní > Chování",
         "description": "Kdykoli to můžeš změnit v",
         "failed": "Nepodařilo se uložit. Vypnout to můžeš v Nastavení > Chatové rozhraní > Aktivita tahu.",
         "settingsLink": "Nastavení > Chatové rozhraní > Aktivita tahu"
@@ -24740,6 +24736,7 @@
         "searchBotChats": "Hledat v chatech",
         "searchModels": "Hledat modely…",
         "send": "Odeslat",
+        "sendShortcutHint": "{{shortcut}} odešle",
         "sendTemporarilyBlocked": "Teď nejde odesílat – počkej na dokončení aktuální akce",
         "sendingPreviousMessage": "Odesílání předchozí zprávy…",
         "sentNotConfirmed": "Odesláno agentovi – nepotvrzeno",
@@ -24960,6 +24957,7 @@
         "compactionFailed": "Kompakce selhala.",
         "compactionFailedQuoted": "Kompakce selhala: {{detail}}.",
         "compactionUnconfirmed": "Dokončení kompakce není potvrzené.",
+        "conversationHeldByOrcaServer": "Tuto konverzaci stále drží vlastní server Codex Orcy. Zavři ostatní chaty Codexu, počkej asi dvě minuty a zkus to znovu.",
         "conversationOpenElsewhere": "Tato konverzace je otevřená v jiném okně, terminálu nebo chatu Codexu. Zavři ji tam a zkus to znovu.",
         "conversationOpenInTerminal": "{{agent}} už tuto konverzaci spouští v jiném terminálu. Pro pokračování tady tam {{agent}} ukonči, nebo ten terminál zavři.",
         "couldNotRestart": "{{agent}} se nepodařilo restartovat.",
@@ -24977,6 +24975,7 @@
         "fullAccessAsRoot": "{{agent}} nepoužije Plný přístup, když běží jako root. Pro počítač, na kterém tento chat běží, vyber pro {{agent}} jiné oprávnění v Nastavení → Agenti a pak začni nový chat.",
         "historyInOtherAccount": "Historie tohoto chatu je v jiném účtu Claude. Pro pokračování se na ten účet přepni zpět.",
         "historyTooLarge": "Historie této konverzace je příliš velká na obnovení zde.",
+        "hostDiskFull": "{{agent}} se zastavil, protože na počítači, kde běží tento chat, byl plný disk.",
         "hostFault": "Orca narazila na problém, takže se to neprovedlo.",
         "hostFaultTryAgain": "Orca narazila na problém, takže se to neprovedlo. Zkus to znovu.",
         "hostRestarted": "Orca se restartovala dřív, než byla zpráva odeslána.",
@@ -25074,6 +25073,8 @@
         "mark": "Fork ·",
         "markedName": "{{mark}} {{name}}",
         "pending": "Forkování chatu…",
+        "sourceRuns": "Workeři dál hlásí do původního chatu",
+        "sourceRunsDetail": "Dotazy a hlášení workerů pro {{runs}} zůstávají tam. Pokud chceš koordinovat z forku, požádej ho o spuštění {{command}}. Fork pak uvolní jakýkoli jiný běh, který koordinuje.",
         "sourceTooltip": "Fork chatu {{name}}",
         "tooltip": "Forknout od této odpovědi. Nový chat obsahuje celou tuto odpověď až do konce jejího tahu.",
         "unconfirmed": "{{agent}} nedokázal fork potvrdit",
@@ -25081,10 +25082,12 @@
         "unknownSourceTooltip": "Fork jiného chatu"
       },
       "githubPeek": {
+        "bareReferencesStopped": "Orca už nebude převádět čísla jako #123 na odkazy",
         "comments": "Komentáře: {{count}}",
         "oneComment": "1 komentář",
         "retry": "Zkusit znovu",
         "retryKeyHint": "Náhled není dostupný. Stisknutím {{key}} to zkusíš znovu.",
+        "stopLinkingBareReferences": "Přestat zobrazovat tento náhled u čísel jako #123",
         "unavailable": "Náhled není k dispozici.",
         "updated": "aktualizováno {{time}}"
       },
@@ -25105,10 +25108,10 @@
         "pause": "Pozastavit cíl",
         "paused": "Cíl pozastaven",
         "placeholder": "Popiš svůj cíl; pro nejlepší výsledky stanov měřitelné výstupy",
-        "pursuing": "Plnění cíle",
+        "pursuing": "Cíl",
         "resume": "Pokračovat v cíli",
         "sentAsGoal": "Odesláno jako cíl",
-        "set": "Cíl nastaven"
+        "set": "Cíl"
       },
       "goalControl": {
         "noGoal": "Codex v tomto chatu nemá žádný cíl ke změně. Nastav ho pomocí /goal a za ním cíl.",
@@ -25453,11 +25456,13 @@
         "compactionTokens": "Tokeny: {{before}} → {{after}}",
         "compactionTokensAfter": "nyní tokenů: {{after}}",
         "compactionTokensBefore": "původně tokenů: {{before}}",
+        "configurationWarning": "Varování ke konfiguraci {{agent}}. Zobrazit podrobnosti.",
         "contextCleared": "Kontext vymazán",
         "continuedInNewHome": "Pokračuje v novém Domovském chatu.",
         "continuedOutside": "Pokračováno mimo tento chat.",
         "continuedOutsideRewound": "Pokračováno mimo tento chat. Dřívější odpovědi výše už nejsou v historii této konverzace.",
         "copyError": "Kopírovat chybu",
+        "deprecationNotice": "Upozornění na ukončení podpory: {{agent}}. Zobrazit podrobnosti.",
         "dismiss": "Zavřít",
         "dshSandboxKept": "Tento chat byl uložen se zapnutým sandboxem DeepSeek Harness, takže příkazy a změny souborů začínají v sandboxu. S plným přístupem Orca žádosti o spuštění mimo něj schvaluje automaticky. Pro práci bez sandboxu začni nový chat.",
         "forkedFrom": "Forknuto z",
@@ -25505,12 +25510,6 @@
       },
       "pairedServerAsk": {
         "always": "Vždy povolit agentům na {{server}}",
-        "alwaysAllow": "Vždy povolit",
-        "deny": "Zamítnout",
-        "notNow": "Teď ne",
-        "once": "Povolit jednou",
-        "serverTitle": "Nechat agenty na {{server}} psát zdejším botům?",
-        "serverTitlePills": "Nechat agenty na <server>{{server}}</server> psát zdejším botům?",
         "thisServer": "tomto serveru",
         "title": "{{from}} chce poslat zprávu {{to}} na tomto počítači"
       },
@@ -25540,16 +25539,17 @@
         "byteCount_other": "{{count}} bajtů"
       },
       "question": {
-        "answered": "Zodpovězeno",
         "attach": "Připojit soubory",
         "attachFolded": "Pro připojení souborů k odpovědi otevři otázku.",
         "back": "Zpět",
+        "backToDraft": "Zpět ke konceptu",
         "cancel": "Zrušit",
+        "full": "Plná",
+        "less": "Méně",
         "next": "Další",
-        "nextQuestion": "Další otázka",
         "noAttachments": "U této otázky jde jen vybrat možnost, takže k ní nejde přidat soubory.",
         "otherPlaceholder": "Napiš svou odpověď",
-        "previous": "Předchozí otázka",
+        "question": "Otázka",
         "questionStepLabel": "{{value0}}, {{value1}} z {{value2}}",
         "recommended": "Doporučeno",
         "send": "Odeslat",
@@ -25661,6 +25661,8 @@
         "resumeFailed": "{{agent}} nemohl pokračovat v chatu. Zkontroluj tento terminál a připojení k hostiteli a zkus to znovu.",
         "terminalChanged": "Terminál, ve kterém běží {{agent}}, se před zavřením změnil, takže ho Orca nechala otevřený. Zkus to znovu.",
         "terminalExitUnproven": "Orca zavřela terminál {{agent}}, ale nedokázala ověřit, že se zastavil, takže se chat neotevřel. Zkontroluj připojení k hostiteli a pak otevři konverzaci z historie relací.",
+        "tooltipClose": "Pokud agent stále běží, tento terminál se zavře.",
+        "tooltipMove": "Přesune konverzaci do nového chatu.",
         "workerTaskOpen": "Tento terminál má stále otevřenou úlohu workera. Zkus to znovu, až skončí."
       },
       "rewind": {
@@ -25748,12 +25750,14 @@
       "signInNotice": {
         "notSent": "Neodesláno: {{agent}} není přihlášený.",
         "notSignedIn": "{{agent}} není přihlášený.",
+        "notSignedInNextAccount": "{{agent}} není přihlášený k účtu {{account}}. Další zpráva použije {{nextAccount}}.",
         "notSignedInOnAccount": "{{agent}} není přihlášený na účtu {{account}}.",
         "notSignedInOnHost": "{{agent}} není přihlášený ({{host}}).",
         "opensAntigravitySettings": "Otevře Nastavení → Účty → Antigravity",
         "runsCommand": "Spustí {{command}} v terminálu",
         "signIn": "Přihlásit se",
         "signedIn": "Přihlášeno. Odešli zprávu znovu.",
+        "signedInNextAccount": "Přihlášeno. Další zpráva použije {{nextAccount}}.",
         "signsInAgy": "Přihlásí agy přes Google v prohlížeči",
         "signsInClaudeAccount": "Přihlásí tento účet Claude",
         "signsInCodexAccount": "Přihlásí tento účet Codex",
@@ -25970,12 +25974,19 @@
         "rateLimitedRetryingIn": "Omezený počet požadavků · nový pokus za {{duration}}",
         "rateLimitedRetryingInAttempts": "Omezený počet požadavků · nový pokus za {{duration}} ({{attempt}}/{{maxAttempts}})",
         "responding": "Agent odpovídá",
+        "retryReasonConnectionClosed": "Spojení ukončeno",
+        "retryReasonConnectionRefused": "Připojení odmítnuto",
+        "retryReasonNetworkError": "Chyba sítě",
+        "retryReasonRequestTimedOut": "Vypršel časový limit požadavku",
+        "retryReasonStreamIdleTimeout": "Vypršel časový limit nečinnosti streamu",
+        "retryWithAttemptNumber": "{{label}} (č. {{attempt}})",
         "sendAfterStop": "Poslat zprávu ke spuštění po zastavení",
         "sendingTo": "Odesílání do {{agent}}…",
         "serverBusyRetrying": "Server je vytížený · nový pokus",
         "serverBusyRetryingAttempts": "Server je vytížený · nový pokus ({{attempt}}/{{maxAttempts}})",
         "serverBusyRetryingIn": "Server je vytížený · nový pokus za {{duration}}",
         "serverBusyRetryingInAttempts": "Server je vytížený · nový pokus za {{duration}} ({{attempt}}/{{maxAttempts}})",
+        "startingWithMcpServers": "Spouštění {{agent}} s MCP servery: {{servers}}…",
         "stopping": "Zastavování…",
         "switchingAccounts": "{{agent}} dosáhl limitu využití · přepínání účtů…",
         "temporaryErrorRetrying": "Dočasná chyba · nový pokus",
@@ -26009,6 +26020,8 @@
         "backTo": "Zpět na {{value0}}",
         "beforeClear": "Tento subagent běžel před vymazáním chatu",
         "close": "Zavřít",
+        "earlierSteps": "Dřívější kroky se nezobrazují",
+        "loadingSteps": "Načítání jeho kroků…",
         "mainAgent": "Hlavní agent",
         "mainNeedsYou": "Hlavní agent tě potřebuje",
         "needsYou": "Čeká na tebe",
@@ -26070,6 +26083,7 @@
           "unverifiable": "Stav není k dispozici",
           "working": "Pracuje"
         },
+        "stepsUnread": "Jeho kroky se nepodařilo přečíst",
         "stoppedBeforeReply": "Zastaven před odpovědí",
         "summaryWithAlert": "{{verdict}} +{{alert}}",
         "tokens": "Tokeny: {{value0}}",
@@ -26391,7 +26405,7 @@
         "switchingAutomatically": "Účty se přepínají automaticky",
         "titleCanContinueNow": "{{agent}} teď může pokračovat",
         "titleIsBack": "{{agent}} je zpět",
-        "titleLimitHit": "Dosažen limit {{agent}}",
+        "titleLimitHit": "Dosažen limit účtu",
         "titleModelLimitHit": "Dosažen limit {{model}}",
         "titleUnnamedModelLimitHit": "Dosažen limit modelu",
         "turnOnAutoContinue": "Po obnovení pokračovat automaticky",
@@ -26458,6 +26472,7 @@
         "coordinator": "Čeká na koordinátora",
         "copyCommand": "Kopírovat příkaz",
         "dismiss": "Zavřít",
+        "doneCount": "Hotovo: {{count}}",
         "elsewhereRowStatic_few": "{{chat}}, běží {{count}} workeři",
         "elsewhereRowStatic_many": "{{chat}}, běží {{count}} workera",
         "elsewhereRowStatic_one": "{{chat}}, běží {{count}} worker",
@@ -26507,6 +26522,7 @@
         "subagentsAndCommandsRegion": "Subagenti a příkazy na pozadí",
         "subagentsRegion": "Subagenti",
         "task": "Úloha",
+        "tasksRegion": "Úlohy na pozadí",
         "unavailableState": "Stav není k dispozici",
         "unexpected": "Neočekávaně zastaveno",
         "unknownAgent": "Agent",
@@ -26523,11 +26539,34 @@
         "workersAndSubagentsRegion": "Workeři a subagenti",
         "workersKeepRunning": "Workeři poběží dál",
         "workersRegion": "Pracovníci",
-        "workflow": "Pracovní postup"
+        "workflow": "Pracovní postup",
+        "workflowAgentCount": "Agenti: {{done}}/{{total}}",
+        "workflowCount_few": "{{count}} workflow",
+        "workflowCount_many": "{{count}} workflow",
+        "workflowCount_one": "{{count}} workflow",
+        "workflowCount_other": "{{count}} workflow",
+        "workflowsRegion": "Pracovní postupy"
       },
       "workers": {
         "stopHelperUnconfirmed": "Nepodařilo se potvrdit, že se zastavil pomocník {{agent}}.",
         "stopUnconfirmed": "Orca nemohla ověřit, že se worker zastavil."
+      },
+      "workflowRun": {
+        "done": "Hotovo",
+        "failed": "Selhalo",
+        "failedCount": "Selhalo: {{count}}",
+        "more": "+{{count}} další",
+        "notListed": "Další neuvedené: {{count}}",
+        "notRun": "Nespuštěno",
+        "phasePosition": "Fáze {{position}}/{{phases}}",
+        "phaseTitle": "Fáze {{index}}",
+        "progress": "Hotovo {{done}} z {{total}} odeslaných agentů",
+        "queued": "Ve frontě",
+        "runFailed": "Běh selhal",
+        "running": "Běží",
+        "stopped": "Zastaveno",
+        "unknown": "Stav neznámý",
+        "unphased": "Agenti"
       },
       "writeNotice": {
         "agentRefused": "Agent tohle odmítl.",
@@ -26803,6 +26842,7 @@
         "keywordTrust": "důvěra",
         "orcaYamlApprovalDescription": "Schválit sdílené skripty repozitáře, aby se spouštěly bez výzvy.",
         "orcaYamlApprovalTitle": "Skripty orca.yaml",
+        "orcaYamlApprovalUnavailable": "Schválení na serveru není k dispozici",
         "orcaYamlApproved": "Schváleno",
         "orcaYamlNeedsApproval": "Vyžaduje schválení",
         "orcaYamlPartiallyApproved": "Částečně schváleno",
@@ -26865,10 +26905,12 @@
       },
       "hostScope": {
         "aRemoteServer": "vzdáleného serveru",
+        "diagnosticsThisComputer": "Soubor se týká Orcy na tomto počítači, ne na hostiteli ({{host}}).",
         "loadFailed": "Nastavení tohoto hostitele se nepodařilo načíst.",
         "thisComputer": "Tento počítač",
         "updateFailed": "Nastavení na {{host}} se nepodařilo aktualizovat.",
-        "updateHostToChange": "Pro změnu tohoto nastavení na {{host}} tam aktualizuj Orcu."
+        "updateHostToChange": "Pro změnu tohoto nastavení na {{host}} tam aktualizuj Orcu.",
+        "usageDataThisComputer": "Tento přepínač platí jen pro tento počítač. Servery, které Orca nastaví přes WSL nebo SSH, samy anonymní data o používání neposílají. Jiný počítač s aplikací Orca má vlastní přepínač."
       },
       "integrations": {
         "hostBadgeLocalUnchanged": "Přihlášení na tomto počítači se nemění.",
@@ -26900,6 +26942,11 @@
         "backgroundCompactionSearchContext": "kontext",
         "backgroundCompactionTitle": "Kompakce na pozadí",
         "backgroundCompactionToggleLabel": "Přepnout kompakci na pozadí",
+        "bareGitHubReferencesCopy": "Otevírá issues a pull requesty projektu. Zápis owner/repo#123 a celé URL zůstávají odkazy vždy.",
+        "bareGitHubReferencesSearchAutolink": "automatický odkaz",
+        "bareGitHubReferencesSearchNumber": "číslo issue",
+        "bareGitHubReferencesSearchPreview": "náhled",
+        "bareGitHubReferencesTitle": "Převádět v chatu #123 na odkazy na GitHub",
         "behaviorTitle": "Chování",
         "ciResultLinesCopy": "Zobrazovat výsledky CI u pull requestů, které agent otevřel nebo do nich pushnul.",
         "ciResultLinesSearchChecks": "kontroly",
@@ -26923,9 +26970,10 @@
         "composerSpellcheckSearchSpelling": "kontrola pravopisu",
         "composerSpellcheckTitle": "Kontrola pravopisu a automatické opravy",
         "continueInTerminalButtonSearchCli": "CLI",
-        "continueInTerminalButtonTitle": "Zobrazit tlačítko Pokračovat v terminálu",
+        "continueInTerminalButtonTitle": "Zobrazit tlačítko „Otevřít kopii v terminálu“",
         "displayFolderAndBranchDetailsTitle": "Zobrazit složku a větev",
         "followUpBehaviorCopy": "Podržet zprávy a obrázky do konce tahu. Cmd/Ctrl+Enter to pro jednu zprávu obrátí. S prázdným polem hned odešle první zprávu ve frontě.",
+        "followUpBehaviorShortcutCopy": "Podrží zprávy a obrázky, dokud tah neskončí. {{shortcut}} to u jedné zprávy obrátí. Když je pole prázdné, hned odešle první zprávu ve frontě.",
         "followUpBehaviorTitle": "Řadit navazující zprávy do fronty",
         "idleCompactionCopy": "Když je chat Claude s více než 200 tisíci tokeny většinu hodiny nečinný, zkompaktuje ho dřív, než vyprší cache promptu, takže další zpráva spotřebuje mnohem méně využití. Claude Code v terminálu dělá totéž.",
         "idleCompactionSearchCache": "mezipaměť",
@@ -26955,6 +27003,16 @@
         "openedPullRequestsSearchPr": "PR",
         "openedPullRequestsTitle": "Otevřené pull requesty",
         "promptSuggestionsCopy": "Návrh přijmeš klávesou Tab. Každý se počítá jako další požadavek Claude nebo Codex.",
+        "promptSuggestionsFallbackCopy": "Předvídá navazující prompty pro Antigravity, OpenCode, Grok a další ACP chaty pomocí rychlého vedlejšího požadavku na zapnutého agenta.",
+        "promptSuggestionsFallbackRemoteCopy": "Předvídá navazující prompty pro Antigravity, OpenCode, Grok a další ACP chaty na hostiteli ({{host}}). Hostitel musí mít zapnuté Navrhované prompty ({{host}}).",
+        "promptSuggestionsFallbackTitle": "Navrhovat další prompt u ostatních agentů",
+        "promptSuggestionsPredictorAuto": "Automaticky (nejrychlejší dostupný)",
+        "promptSuggestionsPredictorCopy": "Který zapnutý agent má vytvářet návrhy vedlejším požadavkem, pokud je dostupný. Chaty Claude a Codex si vždy ponechají vlastní návrhy.",
+        "promptSuggestionsPredictorDisabled": "{{agent}} (vypnuto)",
+        "promptSuggestionsPredictorDisabledNote": "{{agent}} je vypnutý. Návrhy vedlejším požadavkem jsou pozastavené, dokud ho znovu nezapneš nebo nevybereš jiného agenta.",
+        "promptSuggestionsPredictorDisabledRemoteNote": "{{agent}} je na hostiteli vypnutý ({{host}}). Návrhy vedlejším požadavkem jsou pozastavené, dokud ho znovu nezapneš nebo nevybereš jiného agenta.",
+        "promptSuggestionsPredictorTitle": "Agent pro návrhy",
+        "promptSuggestionsSearchAgents": "ACP Antigravity OpenCode Grok",
         "promptSuggestionsSearchGhost": "stínový text",
         "promptSuggestionsSearchNext": "další prompt",
         "promptSuggestionsTitle": "Navrhované prompty",
@@ -26965,6 +27023,10 @@
         "scrollToLatestOnSendCopy": "Při odeslání zprávy sledovat odpověď, i když je chat posunutý nahoru.",
         "scrollToLatestOnSendSearchPosition": "pozice",
         "scrollToLatestOnSendTitle": "Při odeslání posunout na nejnovější",
+        "sendShortcutCopy": "Pokud chceš klávesou Enter přidávat nové řádky, zvol {{shortcut}} nebo {{shiftShortcut}}.",
+        "sendShortcutSearchNewLine": "nový řádek",
+        "sendShortcutSearchShortcut": "klávesová zkratka",
+        "sendShortcutTitle": "Odesílat zprávy pomocí",
         "shellEnvSearchPath": "PATH",
         "shellEnvSearchProxy": "proxy",
         "shellEnvSearchVariables": "proměnné prostředí",
@@ -27205,6 +27267,7 @@
           "sendsToCompatible": "Posílá zvuk do nastavené služby.",
           "sendsToOpenAi": "Posílá zvuk do OpenAI.",
           "setUpCloud": "Nastavit",
+          "teamLocalOnly": "Cloudové modely řeči a úpravy pomocí AI vypnul tvůj tým.",
           "use": "Použít",
           "where": "Kde modely běží"
         },
@@ -27497,6 +27560,7 @@
         },
         "SortableTabContextMenu": {
           "allowAutoClose": "Povolit automatické zavření",
+          "openTerminalCopy": "Otevřít kopii v terminálu",
           "scrollColorsLeft": "Posunout barvy doleva",
           "scrollColorsRight": "Posunout barvy doprava",
           "switchToChatView": "Pokračovat v chatu",
@@ -27542,6 +27606,7 @@
     },
     "terminalPane": {
       "TerminalContextMenu": {
+        "copyId": "Kopírovat ID",
         "copyOrcaSessionId": "Kopírovat ID relace Orca",
         "copySessionId": "Kopírovat ID relace",
         "copySessionIdError": "ID relace se nepodařilo zkopírovat",
@@ -27707,6 +27772,10 @@
           "readyCount_many": "Nalezeno {{count}} pracovního prostoru.",
           "readyCount_one": "Nalezen {{count}} pracovní prostor.",
           "readyCount_other": "Nalezeno {{count}} pracovních prostorů.",
+          "sharedReasonWithMore_few": "Nepodařilo se zkontrolovat {{count}} repozitáře ({{names}}, +{{moreCount}} dalších): {{reason}}. Některé pracovní prostory mohou chybět. Zkus to znovu obnovením.",
+          "sharedReasonWithMore_many": "Nepodařilo se zkontrolovat {{count}} repozitáře ({{names}}, +{{moreCount}} dalších): {{reason}}. Některé pracovní prostory mohou chybět. Zkus to znovu obnovením.",
+          "sharedReasonWithMore_one": "Nepodařilo se zkontrolovat {{count}} repozitář ({{names}}, +{{moreCount}} dalších): {{reason}}. Některé pracovní prostory mohou chybět. Zkus to znovu obnovením.",
+          "sharedReasonWithMore_other": "Nepodařilo se zkontrolovat {{count}} repozitářů ({{names}}, +{{moreCount}} dalších): {{reason}}. Některé pracovní prostory mohou chybět. Zkus to znovu obnovením.",
           "singleError": "{{value0}} se nepodařilo zkontrolovat: {{value1}}. Některé pracovní prostory mohou chybět. Pro nový pokus obnov zobrazení."
         },
         "selectAll": {
@@ -27862,6 +27931,7 @@
       "you": "Ty"
     },
     "close": "Zavřít přehled",
+    "escClose": "Zavřít",
     "filters": {
       "active": "Filtry",
       "clear": "Vymazat",
@@ -27886,6 +27956,7 @@
       "ssh": "SSH hostitel",
       "sshNamed": "SSH hostitel · {{host}}"
     },
+    "overWorkspace": "Nad pracovním prostorem",
     "recoverableError": {
       "description": "Přehled se nepodařilo dokončit vykreslení. Zkus ho znovu připojit, nebo ho znovu otevři.",
       "title": "V přehledu Orcy došlo k chybě."
@@ -28012,6 +28083,33 @@
     "unresolvedBanner": "Nevyřešený konflikt · {{kind}}"
   },
   "emulator": {
+    "actions": {
+      "back": "Zpět",
+      "failed": "Zařízení neodpovědělo. Zkus to znovu.",
+      "more": "Další akce",
+      "openUrl": "Otevřít URL…",
+      "openUrlFailed": "Odkaz se nepodařilo otevřít.",
+      "power": "Tlačítko napájení (zamknout nebo probudit)",
+      "recentApps": "Nedávné aplikace",
+      "rotateLeft": "Otočit doleva",
+      "rotateRight": "Otočit doprava",
+      "screenshot": "Pořídit snímek obrazovky",
+      "screenshotFailed": "Snímek obrazovky se nepodařilo pořídit.",
+      "shake": "Zatřást",
+      "shakeFailed": "Zařízením se nepodařilo zatřást.",
+      "volumeDown": "Snížit hlasitost",
+      "volumeUp": "Zvýšit hlasitost"
+    },
+    "boot": {
+      "androidGpu": "Grafika Androidu",
+      "androidGpuDescription": "Vykreslování virtuálních zařízení Android, která Orca spouští. Nastavení AVD se vždy řídí vlastním grafickým režimem zařízení. Automatická volba také, kromě macOS, kde se u zařízení s automatickým nebo nenastaveným režimem použije GPU hostitele.",
+      "androidGpuSearch": "Zvol, zda se virtuální zařízení Android mají vykreslovat na GPU hostitele.",
+      "gpuAuto": "Automaticky",
+      "gpuAvd": "Nastavení AVD",
+      "gpuHost": "GPU hostitele",
+      "keywordGpu": "gpu",
+      "keywordRenderer": "vykreslovač"
+    },
     "clipboard": {
       "description": "Synchronizovat text zkopírovaný v Androidu do tohoto počítače u nově otevřených zařízení. Android při každém kopírování zobrazí upozornění.",
       "keywordAndroid": "android",
@@ -28020,19 +28118,31 @@
       "label": "Kopírovat z Androidu do tohoto počítače",
       "searchDescription": "Vložit text zkopírovaný na zařízení Android do schránky tohoto počítače."
     },
+    "control": {
+      "updateOrca": "Pro použití této funkce restartuj Orcu.",
+      "updateServer": "Pro použití této funkce aktualizuj Orcu na hostiteli ({{host}})."
+    },
     "errors": {
       "adbUnavailable": "adb není k dispozici.",
+      "androidAppOnIos": "Aplikace pro Android nejde spustit v simulátoru iOS.",
       "androidDeviceNotRunning": "Zařízení Android „{{device}}“ neběží. Nejdřív ho spusť.",
       "androidSdkMissing": "Android SDK nenalezeno. Nainstaluj Android Studio a nastav ANDROID_HOME.",
       "avdBootTimeout": "AVD „{{avdName}}“ nestihlo včas nastartovat.",
       "avdExitedBeforeBoot": "AVD „{{avdName}}“ se zastavilo před dokončením startu: {{detail}}",
-      "deviceHubInputBlocked": "Device Hub z Xcode převzal vstup tohoto simulátoru, takže klepnutí a psaní se k němu nedostanou. Ukonči Device Hub a simulátor připoj znovu.",
+      "deviceHubInputBlocked": "Device Hub z Xcode nebo jiný automatizační nástroj převzal vstup tohoto simulátoru, takže se k němu klepnutí a psaní nemusí dostat. Ukonči ten nástroj a simulátor připoj znovu, nebo v podokně emulátoru použij Opravit vstup.",
       "disabled": "Mobilní emulátor je v nastavení vypnutý.",
+      "droppedFileMissing": "Soubor nenalezen.",
+      "foldersUnsupported": "Složky nejde do zařízení přidat.",
+      "iosAppOnAndroid": "Aplikace pro iOS nejde spustit v emulátoru Androidu.",
+      "mediaScanFailed": "{{name}} uloženo, ale ve Fotkách se možná nezobrazí: prohledání médií selhalo.",
       "noAndroidDevices": "Nenalezena žádná zařízení Android ani AVD. Vytvoř nějaké v Android Studiu.",
+      "noAppForUrl": "Tento odkaz neumí otevřít žádná aplikace v zařízení.",
       "noDeviceSpecified": "Není zadané žádné zařízení emulátoru. Vyber výchozí zařízení v Nastavení > Mobilní emulátor nebo zařízení předej.",
+      "noFilesStorage": "Tento simulátor nemá úložiště Soubory.",
       "noIosSimulators": "Nenalezeny žádné simulátory iOS. Přidej nějaký v Xcode Settings > Platforms.",
       "noSession": "Není aktivní žádná relace emulátoru",
       "notAvailable": "Mobilní emulátor není k dispozici.",
+      "requiresMacos14": "Simulátor iOS vyžaduje macOS 14 nebo novější.",
       "requiresMacosXcode": "Simulátor iOS vyžaduje macOS s Xcode Command Line Tools.",
       "scrcpyDownloadFailed": "Server scrcpy se nepodařilo stáhnout: {{detail}}",
       "scrcpyServerInvalid": "Stažený server scrcpy je neplatný nebo neúplný.",
@@ -28040,10 +28150,44 @@
       "serveSimNoEndpoints": "serve-sim nevrátil koncové body streamu.",
       "serveSimUnavailable": "serve-sim není k dispozici.",
       "simctlUnavailable": "xcrun simctl není k dispozici.",
+      "simulatorChanged": "Tento pracovní prostor už daný simulátor nepoužívá, takže se nic nezměnilo. Zkus to znovu na aktuálním.",
       "simulatorNotFound": "Simulátor {{udid}} nebyl nalezen. Vytvoř ho přes Xcode > Window > Devices and Simulators.",
+      "simulatorNotResponding": "Simulátor přestal odpovídat (vypršel časový limit simctl {{command}}). Restartuj ho a zkus to znovu.",
       "simulatorToolsUnavailable": "Nástroje Xcode Simulator nejsou dostupné. Nainstaluj plný Xcode, jednou ho otevři a pak ho vyber pomocí `sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer`.",
+      "uninstallableFile": "Soubory {{extension}} tu nejde nainstalovat.",
       "unknownDeviceOrAvd": "„{{device}}“ není spuštěné zařízení ani známé AVD.",
       "workspaceChanged": "Pracovní prostor se během spouštění emulátoru změnil. Připoj emulátor znovu."
+    },
+    "frame": {
+      "android": "Android",
+      "ios": "iOS",
+      "label": "Rámeček zařízení",
+      "match": "Podle zařízení",
+      "none": "Bez rámečku"
+    },
+    "iosClipboard": {
+      "description": "U nově otevřených simulátorů synchronizovat zkopírovaný text do tohoto počítače.",
+      "keywordIos": "ios simulátor",
+      "label": "Kopírovat ze simulátoru iOS do tohoto počítače",
+      "searchDescription": "Ukládat text zkopírovaný v simulátoru iOS do schránky tohoto počítače."
+    },
+    "keyboard": {
+      "capture": "Zachytávání klávesnice",
+      "failed": "Klávesnici simulátoru se nepodařilo změnit.",
+      "menu": "Klávesnice",
+      "sendEscape": "Odeslat Escape",
+      "simulateHardware": "Simulovat hardwarovou klávesnici",
+      "toggleSoftware": "Přepnout softwarovou klávesnici"
+    },
+    "menu": {
+      "chooseDevice": "Vybrat zařízení emulátoru…"
+    },
+    "openUrl": {
+      "clearRecent": "Vymazat",
+      "invalid": "Zadej celý odkaz bez mezer, například https://example.com nebo myapp://path.",
+      "label": "Webový odkaz nebo deep link",
+      "recent": "Nedávné odkazy",
+      "submit": "Otevřít"
     },
     "opening": {
       "ask": "Pokaždé se zeptat",
@@ -28080,6 +28224,16 @@
       "stopped": "Zastaveno",
       "unavailable": "Nedostupná běhová prostředí",
       "used": "Použitá zařízení"
+    },
+    "repair": {
+      "action": "Opravit vstup",
+      "description": "Restartuje systémové rozhraní simulátoru a zavře jeho běžící aplikace, takže se může ztratit jejich neuložený stav. Simulátor zůstane zapnutý.",
+      "failed": "Vstup simulátoru se nepodařilo opravit.",
+      "open": "Opravit vstup…",
+      "restarted": "Vstupní služby simulátoru byly restartovány. Klepnutím vyzkoušej, že vstup funguje.",
+      "shared": "Tento simulátor používají i jiné pracovní prostory a budou odpojeny.",
+      "title": "Opravit vstup zařízení ({{device}})?",
+      "working": "Oprava vstupu a opětovné připojování…"
     },
     "settings": {
       "availabilityCheckFailed": "Dostupnost emulátoru se nepodařilo ověřit."
@@ -28483,6 +28637,7 @@
       "active": "Aktivní: {{count}}",
       "excludeSummary": "Vyloučit: {{patterns}}",
       "includeSummary": "Zahrnout: {{patterns}}",
+      "textOnlyNote": "Filtry a možnosti shody platí pro výsledky v části Text, ne Soubory.",
       "toggle": "Přepnout podrobnosti hledání"
     },
     "includePatternTooLong": "Vzor pro zahrnutí je příliš dlouhý",
@@ -28573,6 +28728,16 @@
     "workspaceClosed": "Tato větev už není otevřená v jiném pracovním prostoru."
   },
   "github": {
+    "hiddenComment": {
+      "abuse": "Komentář od {{author}} označený jako zneužití",
+      "duplicate": "Komentář od {{author}} označený jako duplicitní",
+      "hidden": "Skrytý komentář od {{author}}",
+      "lowQuality": "Komentář od {{author}} označený jako nekvalitní",
+      "offTopic": "Komentář od {{author}} označený jako mimo téma",
+      "outdated": "Komentář od {{author}} označený jako zastaralý",
+      "resolved": "Komentář od {{author}} označený jako vyřešený",
+      "spam": "Komentář od {{author}} označený jako spam"
+    },
     "imageUploadError": "GitHub tento obrázek nemohl nahrát.",
     "imageUploadFailed": "Obrázek se nepodařilo připojit: {{message}}",
     "pasteImageFile": "Pro připojení ke GitHubu vlož obrázek jako soubor.",
@@ -28826,15 +28991,15 @@
       "terminalClosePane": "Zavřít aktivní podokno",
       "terminalCopySelection": "Kopírovat výběr v terminálu",
       "terminalCopySessionId": "Kopírovat ID relace",
-      "terminalEqualizePaneSizes": "Vyrovnat velikosti podoken",
+      "terminalEqualizePaneSizes": "Vyrovnat podokna",
       "terminalExpandPane": "Rozbalit / sbalit podokno",
       "terminalFocusNextPane": "Přejít na další podokno",
       "terminalFocusPreviousPane": "Přejít na předchozí podokno",
       "terminalPaste": "Vložit do terminálu",
       "terminalSearch": "Hledat v aktivním podokně",
       "terminalSelectAll": "Vybrat veškerý text terminálu",
-      "terminalSplitDown": "Rozdělit terminál dolů",
-      "terminalSplitRight": "Rozdělit terminál doprava",
+      "terminalSplitDown": "Rozdělit podokno dolů",
+      "terminalSplitRight": "Rozdělit podokno doprava",
       "terminalSwitchInputSource": "Přepnout zdroj vstupu / jazyk (nativně)",
       "terminalToggleNativeChat": "Přepnout mezi chatem a terminálem",
       "voiceDictation": "Diktování",
@@ -28904,6 +29069,9 @@
     "turnOnPlugins": "Zapnout v pluginech",
     "yourLanguage": "Tvůj jazyk"
   },
+  "links": {
+    "openRequestFailed": "Orce se to nepodařilo otevřít. Zkus to znovu."
+  },
   "macosUpdateRequirement": {
     "checkAction": "Zkontrolovat kompatibilitu",
     "checking": "Zjišťování, zda lze tento Mac aktualizovat…",
@@ -28957,7 +29125,7 @@
     "hideOthers": "Skrýt ostatní",
     "mainWindow": "Hlavní okno",
     "minimize": "Minimalizovat",
-    "moveBackToMainWindow": "Přesunout zpět do hlavního okna",
+    "moveBackToMainWindow": "Přesunout do hlavního okna",
     "moveTabToNewWindow": "Přesunout kartu do nového okna",
     "moveWorkspaceToNewWindow": "Přesunout pracovní prostor do nového okna",
     "openWorktreePalette": "Otevřít paletu worktree",
@@ -29022,6 +29190,11 @@
       "repoIconImages": "Obrázky ikon repozitáře",
       "spaceTitle": "Orca Space Beta",
       "warpThemeYaml": "YAML motivu Warp"
+    },
+    "pet": {
+      "hide": "Skrýt mazlíčka",
+      "moveInside": "Přesunout zpět do Orcy",
+      "openOrca": "Otevřít Orcu"
     }
   },
   "nativeChat": {
@@ -29064,6 +29237,8 @@
     }
   },
   "newWorkspace": {
+    "looseFilesAcrossDrives": "Orce se nepodařilo propojit některé soubory mimo Git mezi disky. Otevři je ve složce projektu, nebo vytvoř pracovní prostor na stejném disku jako projekt.",
+    "looseFilesUnavailable": "Orce se nepodařilo propojit některé soubory mimo Git s tímto pracovním prostorem. Otevři je ve složce projektu.",
     "memberBaseBranches": {
       "choose": "Repozitáře",
       "include": "Zahrnout {{name}}",
@@ -29322,7 +29497,14 @@
       "type": "Typ"
     },
     "empty": {
-      "repoSelection": "GitHub vrátil položky, ale žádná neodpovídá repozitářům vybraným v Orce."
+      "unmatchedRepos_few": "{{count}} položky jsou skryté, protože jejich repozitáře nejsou přidané v Orce nebo se je nepodařilo spárovat s remote na GitHubu.",
+      "unmatchedRepos_many": "{{count}} položky je skryto, protože jejich repozitáře nejsou přidané v Orce nebo se je nepodařilo spárovat s remote na GitHubu.",
+      "unmatchedRepos_one": "{{count}} položka je skrytá, protože její repozitář není přidaný v Orce nebo se ho nepodařilo spárovat s remote na GitHubu.",
+      "unmatchedRepos_other": "{{count}} položek je skryto, protože jejich repozitáře nejsou přidané v Orce nebo se je nepodařilo spárovat s remote na GitHubu.",
+      "unselectedRepos_few": "{{count}} položky jsou skryté, protože jejich repozitáře nejsou v Orce vybrané.",
+      "unselectedRepos_many": "{{count}} položky je skryto, protože jejich repozitáře nejsou v Orce vybrané.",
+      "unselectedRepos_one": "{{count}} položka je skrytá, protože její repozitář není v Orce vybraný.",
+      "unselectedRepos_other": "{{count}} položek je skryto, protože jejich repozitáře nejsou v Orce vybrané."
     },
     "error": {
       "authRequired": "Pro načtení úloh projektu se přihlas ke GitHubu. Spusť `{{command}}`.",
@@ -29361,6 +29543,7 @@
       "updatesRequired": "Aktualizace jsou povinné.",
       "viewNotFound": "Vybraný pohled se nepodařilo najít."
     },
+    "hiddenByRepoScope": "Skryto výběrem repozitářů: {{count}}",
     "layout": {
       "board": "Nástěnka",
       "roadmap": "Plán",
@@ -29445,6 +29628,18 @@
     "startAndRetry": "Spustit a zkusit znovu",
     "wslDistroStopped": "Distribuce WSL '{{distro}}' neběží."
   },
+  "repoClone": {
+    "guidance": {
+      "httpsSignIn": "Toto klonování tě nemůže požádat o přihlášení, takže Git potřebuje uložené přihlašovací údaje k tomuto hostiteli na počítači, který klonuje (u GitHubu se přihlas přes gh auth login a pak spusť gh auth setup-git). Pokud je uloženo víc účtů, uveď ten správný v URL: https://<username>@<host>/<owner>/<repo>.git",
+      "runsOnTargetHost": "Klonování běží neinteraktivně (BatchMode=yes) na počítači, kde bude repozitář uložen, a používá SSH klíče a agenta na něm, ne ty na tomto počítači.",
+      "sshPassphrase": "Klíč chráněný heslovou frází se tam nemůže zeptat, takže ho na tom počítači načti do agenta (ssh-add) a zkus to znovu.",
+      "untrustedHostKey": "Zatím nedůvěřuje tomuto klíči hostitele – připoj se jednou ze shellu na tom počítači, aby se uložil do jeho known_hosts."
+    }
+  },
+  "resetUndo": {
+    "message": "Obnoveno výchozí nastavení: {{setting}}",
+    "undo": "Zpět"
+  },
   "resourceManager": {
     "browserProcesses": "Karty prohlížeče",
     "chatRow": {
@@ -29503,7 +29698,6 @@
       "count_one": "{{count}} PTY",
       "count_other": "{{count}} PTY",
       "cwd": "Naposledy hlášený cwd",
-      "endAllNamed": "Ukončit všechny PTY ve skupině {{group}}",
       "endCount": "Ukončit {{count}}",
       "endHint": "Ukončit tento terminál a jeho podřízené procesy.",
       "endNamed": "Ukončit {{terminal}}",
@@ -29784,7 +29978,6 @@
         "heldUntil": "{{version}} pozdržena do {{date}}",
         "hide": "Skrýt",
         "hideDetails": "Skrýt podrobnosti",
-        "installBlocked": "Instalace blokována",
         "installOnQuit": "Nainstaluje se po ukončení",
         "installing": "Instalace {{version}}…",
         "latestForMac": "Nejnovější pro tento Mac",
@@ -29867,6 +30060,7 @@
       "environmentName": "Název proměnné prostředí",
       "environmentUnclosedQuote": "Pro uložení prostředí uzavři uvozovky.",
       "environmentValue": "Hodnota pro {{name}}",
+      "fullAccessTeamDisabled": "Plný přístup vypnul tvůj tým. Agenti s tímto nastavením místo toho žádají o schválení.",
       "hideAgentDetails": "Skrýt podrobnosti {{agent}}",
       "hostDefaults": "Výchozí nastavení pro nové agenty na vybraném hostiteli.",
       "installCliForTerminal": "Pro otevření v terminálu nainstaluj CLI {{value0}}.",
@@ -29941,7 +30135,7 @@
       },
       "chat": {
         "codeTextSize": "Velikost textu kódu",
-        "codeTextSizeDescription": "Bloky kódu, vložený kód, příkazy a výstup nástrojů.",
+        "codeTextSizeDescription": "Bloky kódu, příkazy a výstup nástrojů.",
         "comfortable": "Pohodlná",
         "contrast": "Kontrast",
         "contrastDescription": "Upravit jas textu vůči pozadí chatu.",
@@ -30081,7 +30275,10 @@
       },
       "worktreeCardStyle": {
         "minimal": "Minimální",
-        "prFocused": "Zaměřené na PR"
+        "prFocused": "Zaměřené na PR",
+        "preview": "Náhled",
+        "sampleAgentMessage": "Součty teď zahrnují daň",
+        "sampleTitle": "Opravit součet v pokladně"
       }
     },
     "artifacts": {
@@ -30122,8 +30319,6 @@
       "composioKey": "Klíč pro Composio",
       "composioKeyDescription": "Všichni boti na tomto počítači sdílejí tento klíč. Přihlášení k aplikacím ukládá Composio.",
       "composioKeyOnHost": "Všichni boti na {{host}} sdílejí tento klíč. Přihlášení k aplikacím ukládá Composio.",
-      "connectorOnlyYou": "Jen ty",
-      "connectorPeopleCount": "S přístupem: {{count}}",
       "connectorRequests": "Žádosti: {{count}}",
       "connectorRequests_few": "{{count}} žádosti",
       "connectorRequests_many": "{{count}} žádosti",
@@ -30207,6 +30402,7 @@
         "changedMany": "Změněné řádky: {{count}}",
         "chat": "Chat „{{title}}“",
         "chatFrom": "{{chat}} · z {{source}}",
+        "cli": "Z Orca CLI",
         "edited": "Upraveno: {{fact}}",
         "empty": "Zatím žádné změny.",
         "forgot": "Zapomenuto: {{fact}}",
@@ -30276,8 +30472,10 @@
         "link": "Propojit projekt",
         "listedBody": "{{bot}} dostane jejich seznam ve svých instrukcích a přečte si ten, který se hodí. V jeho nabídce / se nezobrazí.",
         "listedTitle": "{{agent}} nemůže tyto skilly načíst přímo.",
+        "loadingProjects": "Načítání projektů…",
         "missing": "Tento projekt už v Orce není.",
         "noMatch": "Hledání neodpovídají žádné projekty.",
+        "noProjects": "Na hostiteli tohoto bota zatím nejsou žádné projekty.",
         "noSkillsMatch": "Žádné odpovídající skilly",
         "none": "V tomto projektu zatím nejsou žádné skilly. Spusť nastavení projektu, aby se přidaly; načtou se v příštím chatu {{bot}}.",
         "noneShort": "Žádné skilly",
@@ -30285,9 +30483,11 @@
         "notLoaded": "Nenačítá ho žádný agent",
         "notYet": "Zatím nedostupné",
         "openFolder": "Otevřít složku",
+        "otherHost": "Na jiném hostiteli. {{bot}} může načítat skilly jen z projektů na vlastním hostiteli.",
         "own": "Vlastní skilly bota {{bot}}",
         "ownNone": "Zatím žádné vlastní skilly.",
         "ownShort": "Vlastní skilly",
+        "projectsFailed": "Projekty tohoto hostitele se nepodařilo načíst.",
         "reading": "Načítání skillů…",
         "remote": "Na jiném hostiteli. {{bot}} běží na tomto počítači, takže je zatím nemůže načíst.",
         "remoteSsh": "Na {{host}} přes SSH. {{bot}} běží na tomto počítači, takže je zatím nemůže načíst.",
@@ -30395,7 +30595,7 @@
           "args": "Argumenty",
           "argsHint": "Jeden přesný argument na řádek. Mezery a prázdné argumenty se zachovají.",
           "argumentLabel": "Argument {{index}}",
-          "authHint": "Pokud server vyžaduje přihlášení v prohlížeči, po jeho nativní kontrole se objeví Přihlásit se.",
+          "authHint": "Pokud je nutné přihlášení v prohlížeči, po kontrole serveru Orcou se objeví „Přihlásit se“.",
           "checkAgain": "Zkontrolovat znovu",
           "commandMode": "Spustit příkaz",
           "commandPlaceholder": "npx",
@@ -30785,6 +30985,19 @@
         "toggleLabel": "Přepnout běhové prostředí Bun AOT",
         "verifying": "Ověřování kontrolního součtu…"
       },
+      "macTerminalHostIdentity": {
+        "copy": "Bez této volby mohou terminály na tomto Macu po aktualizaci Orcy nebo pádu její terminálové služby ztratit přístup k místní síti („No route to host“). Zapnutí i vypnutí se projeví po restartu terminálové služby. Ten ukončí běžící relace; ukončit Orcu nestačí.",
+        "description": "Zabrání tomu, aby terminály na tomto Macu po aktualizaci nebo pádu Orcy ztratily přístup k místní síti.",
+        "kw": {
+          "lan": "lan",
+          "localNetwork": "místní síť",
+          "noRoute": "no route to host",
+          "terminal": "terminál"
+        },
+        "restart": "Restartovat terminály",
+        "restartBanner": "Pro použití změny restartuj terminálovou službu. Běžící relace se tím ukončí.",
+        "title": "Zachovat terminálům přístup k místní síti"
+      },
       "slackQuestionCards": {
         "description": "Když položka potřebuje tvou odpověď, boti se zeptají ve Slacku kartou.",
         "kw": {
@@ -30810,6 +31023,12 @@
         "title": "Aktualizace",
         "version": "Orca {{version}}"
       },
+      "ambiguousCharactersDescription": "Orámovat písmena, která vypadají jako běžná písmena ASCII, například turecké i bez tečky. V Markdownu se nerámují nikdy.",
+      "ambiguousCharactersKeywordAmbiguous": "nejednoznačné",
+      "ambiguousCharactersKeywordConfusable": "zaměnitelné",
+      "ambiguousCharactersKeywordHighlight": "zvýraznění",
+      "ambiguousCharactersKeywordUnicode": "unicode",
+      "ambiguousCharactersTitle": "Zvýrazňovat nejednoznačné znaky",
       "autoSave": {
         "description": "Ukládat úpravy po krátké pauze.",
         "title": "Automatické ukládání"
@@ -30909,11 +31128,13 @@
           "artifact": "artefakt",
           "ask_before": "zeptat se před",
           "auto_save": "automatické ukládání",
+          "backup": "záloha",
           "claude": "Claude",
           "command_line": "příkazová řádka",
           "confirmations": "potvrzení",
           "custom": "vlastní",
           "diff": "diff",
+          "dotfiles": "dotfiles",
           "gsd": "GSD",
           "indentation": "odsazení",
           "link": "odkaz",
@@ -30928,6 +31149,7 @@
           "source": "zdroj",
           "spaces": "mezery",
           "star": "hvězdička",
+          "sync": "synchronizace",
           "tab_characters": "znaky tabulátoru",
           "tabs": "karty",
           "trim": "oříznout",
@@ -30939,6 +31161,20 @@
         }
       },
       "searchFileEncodings": "Hledat kódování",
+      "settingsFile": {
+        "description": "Tvoje předvolby v souboru, který můžeš synchronizovat nebo uchovávat s dotfiles. Účty, složky ani příkazy v něm nejsou.",
+        "edit": "Upravit soubor",
+        "footer": "Přenositelné předvolby se ukládají do <path />.",
+        "ignored": "Z tohoto souboru nejde nastavit: {{keys}}",
+        "invalid": "Nepoužito, protože hodnota není platná: {{keys}}",
+        "mistake": "Zkontroluj JSON kolem řádku {{line}}.",
+        "openFailed": "Soubor settings.json se nepodařilo otevřít",
+        "pending": "Změny, které tu provedeš, zůstanou na tomto počítači.",
+        "repeated": "{{key}} se opakuje na řádku {{line}}.",
+        "title": "Soubor nastavení",
+        "unreadable": "Orca nemůže tento soubor přečíst, takže dál platí tvoje poslední nastavení.",
+        "unwritable": "Orca nemůže do tohoto souboru ukládat."
+      },
       "tabs": {
         "orderHelp": "Procházet karty podle posledního použití, nebo podle pozice.",
         "title": "Karty"
@@ -30960,8 +31196,8 @@
       "example": "Příklad: vytvořit worktree v každém repozitáři (jen na tomto počítači)",
       "invalidArchive": "Soubor existuje, ale Orca v něm nenašla platný skript setup ani archive.",
       "invalidSetup": "Soubor existuje, ale Orca v něm nenašla platný skript setup.",
-      "supportedArchiveKeys": "Definuj jen podporované klíče: `scripts`, `setup` a `archive`.",
-      "supportedKeys": "Definuj jen podporované klíče: `scripts` a `setup`.",
+      "supportedArchiveKeys": "Mezi podporované klíče nejvyšší úrovně patří {{keys}}. `setup` a `archive` umísti pod `scripts`.",
+      "supportedKeys": "Mezi podporované klíče nejvyšší úrovně patří {{keys}}. `setup` umísti pod `scripts`.",
       "useExample": "Použít tento příklad"
     },
     "integrations": {
@@ -31240,8 +31476,10 @@
         "search": {
           "badge": "odznak",
           "dock": "dok",
+          "taskbar": "hlavní panel",
           "unread": "nepřečtené"
-        }
+        },
+        "taskbarLabel": "Počet nepřečtených na ikoně hlavního panelu"
       },
       "perfNotices": {
         "disk": {
@@ -31570,7 +31808,8 @@
     },
     "shareSkills": {
       "hostReadFailed": "Nastavení publikování skillů z {{host}} se nepodařilo načíst.",
-      "hostUnsupported": "{{host}} potřebuje ke sdílení skillů novější Orcu. Aktualizuj Orcu na {{host}}."
+      "hostUnsupported": "{{host}} potřebuje ke sdílení skillů novější Orcu. Aktualizuj Orcu na {{host}}.",
+      "teamDisabled": "Sdílení skillů vypnul tvůj tým."
     },
     "sharedLinks": {
       "bots": "Boti",
@@ -31584,13 +31823,6 @@
       "title": "Sdílené odkazy"
     },
     "shortcuts": {
-      "actions": {
-        "tab": {
-          "newAgent": "Nová karta agenta (výchozí agent)",
-          "newAgentNamed": "Nová karta {{agent}}"
-        }
-      },
-      "conflict": "{{binding}} je v konfliktu s: {{titles}}.",
       "dashboardOff": "Nástěnka je vypnutá",
       "diagnostics": {
         "conflictingOverrides": "Konfliktní vlastní klávesové zkratky byly ignorovány: {{actions}}.",
@@ -31600,11 +31832,6 @@
         "shortcutIgnored": "Klávesová zkratka pro „{{actionId}}“ byla ignorována: {{reason}}",
         "unknownAction": "Neznámá akce přiřazení kláves „{{actionId}}“ byla ignorována.",
         "unknownPlatform": "Neznámá platforma „{{platform}}“ byla ignorována."
-      },
-      "filters": {
-        "all": "Vše",
-        "conflicts": "Konflikty",
-        "modified": "Upraveno"
       },
       "groups": {
         "agents": "Agenti",
@@ -31622,18 +31849,13 @@
       },
       "parseFailed": "Klávesovou zkratku nelze zpracovat.",
       "validation": {
-        "digitIndex": "Vyber číselnou klávesu 1–9 s modifikátorem, např. Cmd+1 nebo Ctrl+1.",
         "digitKeyRequired": "Vyber číselnou klávesu 1–9 s modifikátorem, např. Cmd+1 nebo Ctrl+1.",
-        "exampleChord": "Použij zkratku jako Ctrl+Shift+P nebo Cmd+K.",
         "fileNotObject": "Soubor s přiřazením kláves musí obsahovat objekt JSON.",
         "invalidBindingValue": "Použij řetězec, pole řetězců, null nebo false.",
         "invalidFormat": "Použij zkratku jako Ctrl+Shift+P nebo Cmd+K.",
         "mixedModifiers": "Použij buď Mod, nebo modifikátor specifický pro platformu, ne obojí.",
-        "modOrPlatform": "Použij buď Mod, nebo modifikátor specifický pro platformu, ne obojí.",
         "modifierOnly": "Stiskni klávesu, nejen modifikátor.",
         "modifierRequired": "Přidej alespoň jednu modifikační klávesu.",
-        "needModifier": "Přidej alespoň jednu modifikační klávesu.",
-        "needNonModifier": "Stiskni klávesu, nejen modifikátor.",
         "stringArrayRequired": "Použij pole řetězců."
       }
     },
@@ -31734,7 +31956,14 @@
         "unsupported": "Terminálová služba tohoto hostitele zatím změnu limitu nepodporuje."
       },
       "manageSessions": {
-        "degraded": "Nové místní shelly skončí s ukončením Orcy. Pro obnovení trvalých terminálů restartuj démona."
+        "currentHost": "Na aktuálním hostiteli terminálů",
+        "degraded": "Nové místní shelly skončí s ukončením Orcy. Pro obnovení trvalých terminálů restartuj démona.",
+        "hostStarted": "Hostitel spuštěn {{when}}",
+        "olderHosts": "Na starších hostitelích terminálů z doby před aktualizací",
+        "olderHostsRemaining": "Některé relace na starších hostitelích možná stále běží.",
+        "olderHostsStopFailed": "Relace na starších hostitelích se nepodařilo zastavit.",
+        "olderHostsStopped": "Všechny relace na starších hostitelích zastaveny.",
+        "stopAllOlderHosts": "Zastavit vše na starších hostitelích"
       },
       "optionLayoutAlt": "ABC nebo U.S. – Option posílá sekvence Alt/Esc",
       "optionLayoutCompose": "rozložení používá Option ke skládání znaků jako @, €, [, ]",
@@ -32022,6 +32251,7 @@
       }
     },
     "botWindow": {
+      "hostFullNotice": "Počítač bota {{bot}} dosáhl limitu připojení. Orca to bude dál zkoušet.",
       "offlineBot": "Offline bot",
       "offlineNotice": "Hostitel je offline. Akce nejsou dostupné, dokud se znovu nepřipojí."
     },
@@ -32103,6 +32333,16 @@
       "undo": "Zpět",
       "undoGone": "{{name}} byl z Orcy odebrán."
     },
+    "hoverCard": {
+      "issue": "Issue {{reference}}",
+      "madeWithCli": "Vytvořeno přes Orca CLI",
+      "mergeRequest": "Merge request {{reference}}",
+      "pullRequest": "Pull request {{reference}}",
+      "startedBy": "Autor spuštění: {{name}}",
+      "startedByAutomation": "Spustila automatizace",
+      "stopNamedPort": "Zastavit {{name}}",
+      "stopPort": "Zastavit"
+    },
     "loadingActivity": "Načítání aktivity…",
     "loadingBots": "Načítání botů…",
     "projectWindow": {
@@ -32156,15 +32396,20 @@
       "inOtherWindows": "V jiných oknech"
     },
     "windowMenu": {
+      "andMore_few": "a {{count}} další",
+      "andMore_many": "a {{count}} dalšího",
+      "andMore_one": "a {{count}} další",
+      "andMore_other": "a {{count}} dalších",
       "archived": "Archivované pracovní prostory nejde otevřít v novém okně.",
       "busy": "Pracovní prostor se už mezi okny přesouvá.",
       "failed": "Pracovní prostor se do okna nepodařilo přesunout.",
       "floatingTerminal": "Plovoucí terminál",
       "mainWindow": "Hlavní okno",
+      "moveAllBackToMainWindow": "Přesunout vše do hlavního okna ({{count}})",
       "moveBackFailed": "Projekt se nepodařilo přesunout zpět do hlavního okna.",
-      "moveBackToMainWindow": "Přesunout zpět do hlavního okna",
-      "moveCountBackToMainWindow": "Přesunout zpět do hlavního okna ({{count}})",
-      "moveHostBackToMain": "{{host}} (přesunout zpět do hlavního)",
+      "moveBackToMainWindow": "Přesunout do hlavního okna",
+      "moveCountBackToMainWindow": "Přesunout do hlavního okna ({{count}})",
+      "moveHostBackToMain": "{{host}} (přesunout do hlavního)",
       "moveToWindow": "Přesunout do okna",
       "notFound": "Pracovní prostor už není dostupný.",
       "openCountInNewWindow_few": "Otevřít {{count}} pracovní prostory v novém okně",
@@ -32178,6 +32423,7 @@
       "showWindow": "Zobrazit okno",
       "thisComputer": "Tento počítač"
     },
+    "workspaceChangeNotSaved": "Změnu se nepodařilo uložit. Zkus to znovu.",
     "worktreeCardsIntroNotice": {
       "classicBody": "Živý náhled v postranním panelu. Porovnej s Klasickými, nebo vyber, co se na kartách zobrazí.",
       "classicTitle": "Vyzkoušej Minimální karty",
@@ -32225,11 +32471,21 @@
     "wslHosts": {
       "addErrors": {
         "alreadyAdded": "{{distro}} už je hostitel.",
+        "distroListUnavailable": "Windows neposkytly Orce seznam nainstalovaných distribucí WSL. Zkus to za chvíli znovu.",
         "distroStopped": "{{distro}} se od načtení seznamu zastavila. Spustíš ji a přidáš volbou Spustit a přidat.",
         "distroUnverifiable": "WSL neodpověděl, zda {{distro}} běží. Obnov seznam, nebo ji přidej z dialogu, který ji v případě potřeby spustí.",
         "notRegistered": "{{distro}} není nainstalovaná distribuce WSL. Spusť {{command}} v terminálu Windows a uvidíš nainstalované, nebo ji přeinstaluj a zkus to znovu.",
         "sshManaged": "{{distro}} už provozuje server Orca pro „{{server}}“, ke kterému se tento počítač připojuje přes SSH. Nejdřív ten server odeber; přesun na hostitele WSL zatím není podporovaný.",
         "wsl1": "{{distro}} běží na WSL 1, které už Orca nepodporuje. Převeď ji na WSL 2 v terminálu Windows příkazem: {{command}}"
+      },
+      "setAside": {
+        "accessibleLabel": "Odložit stranou staré soubory serveru ({{distro}})…",
+        "action": "Odložit a připojit",
+        "button": "Odložit stranou staré soubory serveru…",
+        "cancel": "Zrušit",
+        "description": "Orca nedokáže zjistit, zda se dřívější server v {{distro}} zastavil. Pokud ano, odloží jeho zbylé soubory stranou a připojí se. Nic se nesmaže a nic běžícího se nezastaví.",
+        "needed": "Orca nedokáže zjistit, zda se dřívější server v {{distro}} zastavil.",
+        "title": "Odložit stranou staré soubory serveru?"
       },
       "statusDetails": {
         "guestUnanswered": "Distribuce běží, ale na kontrolu Orcy neodpověděla.",
@@ -32252,7 +32508,19 @@
         "runningListUnavailable": "Windows neohlásily, zda distribuce běží.",
         "runsAsOtherUser": "Běží jako {{user}}. Pro použití {{defaultUser}} hostitele odeber a přidej ho znovu.",
         "serverIdentityReset": "Běží na něm resetovaný nebo přeinstalovaný server, ne ten, se kterým je tento počítač spárovaný. Pro spárování přidej hostitele znovu.",
-        "serviceUnconfirmed": "Služba WSL nepotvrdila, zda distribuce běží."
+        "serviceUnconfirmed": "Služba WSL nepotvrdila, zda distribuce běží.",
+        "setAsideContainer": "Orca nemohla zkontrolovat {{distro}}: Orca tam běží i v kontejneru. Nic se nezměnilo. Zavři ji v kontejneru a zkus to znovu.",
+        "setAsideHolderUnproven": "Orca nedokáže ověřit, že se poslední server používající tato data zastavil. Zavři Orcu všude jinde, kde je připojená k {{distro}}, a zkus to znovu.",
+        "setAsideMoveFailed": "Orca nemohla zkontrolovat {{distro}}: staré soubory se nepodařilo přesunout. Nic se nezměnilo. Ověř, že disk není plný ani jen pro čtení, a zkus to znovu.",
+        "setAsideNoNetworkList": "Orca nemohla zkontrolovat {{distro}}: nepodařilo se přečíst síťová připojení. Nic se nezměnilo. Pokud se to opakuje, zkus ve Windows `wsl --shutdown` a připoj se znovu. Zastaví to i všechny ostatní distribuce a Docker Desktop.",
+        "setAsideNoProcessList": "Orca nemohla zkontrolovat {{distro}}: nepodařilo se přečíst běžící programy. Nic se nezměnilo. Pokud se to opakuje, zkus ve Windows `wsl --shutdown` a připoj se znovu. Zastaví to i všechny ostatní distribuce a Docker Desktop.",
+        "setAsideOtherDisk": "Data Orcy pro {{distro}} jsou na samostatném disku, který může používat i jiná distribuce. Přesuň {{folder}} na vlastní disk této distribuce a zkus to znovu.",
+        "setAsidePortHere": "Port {{port}} používá program v {{distro}}. Zavři ho a zkus to znovu.",
+        "setAsidePortInUse": "Port {{port}} používá program v {{distro}} nebo jiné distribuci WSL. Zavři ho a zkus to znovu.",
+        "setAsidePortOtherDistro": "Port {{port}} používá program v jiné distribuci WSL. Zavři ho a zkus to znovu.",
+        "setAsideServerRunning": "V {{distro}} stále běží server Orcy (proces {{pid}}). Zavři Orcu všude jinde, kde je připojená k {{distro}}. Pokud server poběží dál, zastav ho v {{distro}} příkazem `kill {{pid}}`. Ukončí to i jeho otevřené terminály a agenty. Pak to zkus znovu.",
+        "setAsideUnanswered": "Orca nemohla zkontrolovat {{distro}}: dřívější server neodpověděl jednoznačně. Nic se nezměnilo. Zavři Orcu všude jinde, kde je připojená k {{distro}}, a zkus to znovu. Pokud se to opakuje, spusť ve Windows `wsl --shutdown` a připoj se znovu. Zastaví to i všechny ostatní distribuce a Docker Desktop.",
+        "setAsideUnfinished": "Orca nemohla zkontrolovat {{distro}}: během kontroly se něco změnilo. Orca nic neupravila. Zkus to znovu."
       }
     },
     "wslMoved": {
@@ -32307,7 +32575,7 @@
       "authRequiredAzureDevOps": "Azure DevOps není ověřené. Další krok: nastav v tomto prostředí ORCA_AZURE_DEVOPS_TOKEN (a pro self-hosted servery ORCA_AZURE_DEVOPS_API_BASE_URL).",
       "authRequiredBitbucket": "Bitbucket není ověřený. Další krok: připoj Bitbucket v Nastavení > Integrace, nebo v tomto prostředí nastav ORCA_BITBUCKET_*.",
       "authRequiredCommand": "{{providerName}} není ověřený. Další krok: spusť v tomto prostředí {{command}}.",
-      "authRequiredGitea": "Gitea není ověřená. Další krok: v tomto prostředí nastav ORCA_GITEA_TOKEN a URL serveru Gitea v Nastavení > Integrace (nebo ORCA_GITEA_API_BASE_URL).",
+      "authRequiredGitea": "Gitea není ověřená. Další krok: v tomto prostředí nastav ORCA_GITEA_TOKEN (na macOS a Linuxu v profilu shellu) a restartuj Orcu. V Nastavení > Integrace zadej jen URL serveru Gitea (nebo nastav ORCA_GITEA_API_BASE_URL).",
       "authRequiredVariable": "{{providerName}} není ověřený. Další krok: nastav v tomto prostředí {{variable}}.",
       "baseAndTitleRequired": "základní větev a název jsou povinné.",
       "baseHeadTitleRequired": "základní větev, zdrojová větev a název jsou povinné.",
@@ -32336,7 +32604,7 @@
       "signInHintAzureDevOps": "Nastav ORCA_AZURE_DEVOPS_TOKEN (a pro self-hosted servery ORCA_AZURE_DEVOPS_API_BASE_URL)",
       "signInHintBitbucket": "Připoj Bitbucket v Nastavení > Integrace",
       "signInHintCommand": "Spusť v tomto prostředí {{command}}",
-      "signInHintGitea": "Nastav ORCA_GITEA_TOKEN a URL serveru Gitea v Nastavení > Integrace",
+      "signInHintGitea": "Nastav v tomto prostředí ORCA_GITEA_TOKEN a v Nastavení > Integrace URL serveru Gitea",
       "signInHintVariable": "Nastav v tomto prostředí {{variable}}",
       "stacked": {
         "stackConflict": "Pull request už patří do jiného stacku na GitHubu.",
@@ -32397,6 +32665,8 @@
         "rebase": "Rebase selhal. {{detail}}",
         "sync": "Synchronizace selhala. {{detail}}"
       },
+      "forcePushDestinationChanged": "Cíl pushe se změnil. Obnov zobrazení a zkontroluj vzdálenou větev.",
+      "forcePushDestinationUnverified": "Nastav upstream větev nebo zvol konkrétní cíl pushe, pak obnov zobrazení a zkontroluj vzdálenou větev.",
       "forcePushFailed": "Force push selhal. Zkontroluj připojení a zkus to znovu.",
       "forcePushRejected": "Force push odmítnut – remote se od posledního fetche změnil. Nejdřív fetchni a pak to zkus znovu.",
       "hookBlocked": {
@@ -32448,6 +32718,7 @@
       "syncFailed": "Synchronizace selhala. Zkontroluj připojení a zkus to znovu.",
       "syncRemoteMoved": "Synchronizace selhala – remote se během synchronizace změnil. Zkus to znovu.",
       "syncRequiresReview": "Synchronizace zastavena. Před pushem zkontroluj rozejité větve.",
+      "trackingIncomplete": "Push proběhl úspěšně. Před dalším pushem zkontroluj nastavení upstreamu této větve.",
       "unconcludedMerge": {
         "pull": "Pull zablokován – nejdřív vyřeš existující konflikty merge.",
         "rebase": "Rebase zablokován – nejdřív vyřeš existující konflikty.",
@@ -32983,6 +33254,10 @@
       "tooLong": "Zkrať hledaný text"
     },
     "inputAriaLabel": "Vstup terminálu",
+    "manualRecoveryBanner": {
+      "body": "Orca ho za posledních pár minut už několikrát znovu připojila.",
+      "title": "Tento terminál přestal odpovídat"
+    },
     "newerDaemonBanner": {
       "failedTitle": "Terminál se nepodařilo znovu otevřít",
       "reopenTerminal": "Znovu otevřít terminály ({{count}})",
@@ -33127,7 +33402,7 @@
     },
     "failure": {
       "automaticInstallCheckpointFailed": "Orca nemohla před restartem uložit aktuální okno. Zkus aktualizaci nainstalovat znovu.",
-      "automaticInstallTerminalBusy": "Některé terminály by restart ukončil. Orca to zkusí znovu při další kontrole aktualizací.",
+      "automaticInstallTerminalBusy": "Restart by teď přerušil probíhající práci. Orca to zkusí znovu při další kontrole aktualizací.",
       "channelUnsupportedPlatform": "Sestavení {{channel}} existují jen pro macOS, Windows a Linux.",
       "daemonProtocolDowngrade": "Toto sestavení může používat starší terminálovou službu než tato kopie Orcy, takže by jeho instalace odsud mohla odříznout otevřené terminály a chaty. Pokud ho přesto chceš použít, zavři terminály a chaty, ukonči Orcu a nainstaluj ho ručně ze stránky vydání.",
       "installerStartFailed": "Instalátor aktualizace se nepodařilo spustit. Orca zůstává otevřená.",
@@ -33204,6 +33479,14 @@
     }
   },
   "window": {
+    "dropHighlight": {
+      "cannotDropHere": "Sem to nejde přetáhnout",
+      "dropBots": "Pusť boty sem ({{count}})",
+      "dropHere": "Pusť sem",
+      "dropItems": "Pusť položky sem ({{count}})",
+      "dropNamed": "Pusť {{name}} sem",
+      "dropWorkspaces": "Pusť pracovní prostory sem ({{count}})"
+    },
     "ownership": {
       "moveFailedArchived": "Archivované pracovní prostory nejde otevřít v novém okně",
       "moveFailedNoActiveWorkspace": "Před přesunem do nového okna vyber pracovní prostor",
@@ -33221,7 +33504,6 @@
     "workspaceHeader": {
       "moveBack": "Přesunout zpět",
       "moveBackToBot": "Přesunout zpět do okna bota",
-      "moveBackToMain": "Přesunout zpět do hlavního okna",
       "moveBackToProject": "Přesunout zpět do okna projektu"
     }
   },
@@ -33337,6 +33619,9 @@
       "merged": "{{review}}: Sloučený",
       "open": "{{review}}: Otevřený"
     },
+    "sourceSearch": {
+      "failed": "Nepodařilo se prohledat: {{value0}}."
+    },
     "vm": {
       "hint": {
         "provisionFailed": "VM nebyl vytvořen, nebo bylo vytváření přerušeno. Zničit nebo odebrat ho můžeš v Nastavení.",
@@ -33388,6 +33673,7 @@
           "hostOwnerUnclear": "Vlastník hostitele není jasný",
           "lockedByGit": "Zamčeno Gitem",
           "nestedWorkspaceFailed": "Vnořený pracovní prostor se nepodařilo odebrat",
+          "pairedServerUpdateRequired": "Spárovaný server potřebuje aktualizaci",
           "removalFailed": "Odebrání selhalo",
           "uncommittedChanges": "Necommitnuté změny",
           "workspaceMissing": "Pracovní prostor už neexistuje"
@@ -33490,6 +33776,7 @@
       "scanFailed": "Skenování selhalo"
     },
     "delete": {
+      "folder": "Projekty ve složkách jsou chráněné.",
       "main": "Hlavní worktree je chráněný.",
       "pending": "Mazání probíhá.",
       "unavailable": "Tento pracovní prostor je chráněný nebo nedostupný.",
@@ -33500,6 +33787,7 @@
       "scan": "Prohledat pracovní prostory",
       "title": "Kam mizí místo pracovních prostorů"
     },
+    "folder": "složka",
     "metric": {
       "linkedWorktrees": "Propojené worktree"
     },
@@ -33511,6 +33799,7 @@
       "moreErrors": "Další chyby prohledávání: {{value0}}"
     },
     "status": {
+      "keepFolder": "Ponechat: složka",
       "notManaged": "Nespravováno"
     },
     "table": {
@@ -33532,6 +33821,8 @@
     "archiveWarning": {
       "checkoutMissing": "Archivační skript se nespustil: checkout worktree už chyběl.",
       "checkoutMissingHowToRun": "Pokud je úklid stále potřeba, spusť archivační skript ručně z repozitáře.",
+      "checkoutOnly": "Skript archivace neproběhl: měl ho jen soubor orca.yaml ve smazaném checkoutu.",
+      "checkoutOnlyHowToRun": "Aby se před příštím mazáním spustil, ulož stejný příkaz v Nastavení projektu › Hooky.",
       "failedExited": "Archivační skript před smazáním selhal (kód {{exitCode}}).",
       "failedHowToRun": "Mazání přesto pokračovalo. Spusť archivační skript ručně z repozitáře, nebo zkontroluj Nastavení projektu › Hooky.",
       "failedToStart": "Archivační skript neproběhl: před smazáním se nespustil nebo nedokončil.",
@@ -33700,6 +33991,7 @@
       "wslWorktrees": "Tyto pracovní prostory vytvořil Git ve WSL a Git for Windows je neumí přečíst: {{paths}}. Odeber je, nebo tento projekt dál otevírej přes WSL."
     },
     "cancel": "Zrušit",
+    "chatsBusy": "Některé chaty v tomto projektu pracují. Nech je doběhnout nebo je zastav a zkus to znovu.",
     "confirm": "Restartovat a převést",
     "convert": "Otevřít v {{drivePath}}",
     "description": "Orca otevírá tento projekt přes WSL. Otevři ho raději v {{drivePath}}: Git poběží ve Windows, což je tady mnohem rychlejší, a terminály a agenti zůstanou v {{distro}}.",
@@ -33715,6 +34007,7 @@
     "pauseFailed": "Orca nemohla pozastavit terminály tohoto projektu, takže se nic nezměnilo.",
     "restarting": "Restartování Orcy kvůli převodu projektu…",
     "review": "Orca pozastaví terminály tohoto projektu, restartuje se a znovu ho otevře v {{drivePath}}. Karty, terminály s historií, chaty a nastavení se přenesou a pozastavené terminály budou pokračovat tam, kde skončily.",
+    "reviewSiblings": "Ostatní repozitáře projektu se také znovu otevřou na svých cestách Windows: {{paths}}.",
     "reviewWorktreeLinks": "Orca pozastaví terminály tohoto projektu, restartuje se a znovu ho otevře na {{drivePath}}. Karty, terminály s historií, chaty i nastavení se přenesou.",
     "terminalsBusy": "Některé terminály v tomto projektu jsou zaneprázdněné. Nech je doběhnout nebo je zavři a zkus to znovu.",
     "worktreeLinks": "Tyto pracovní prostory vytvořil Git ve WSL: {{paths}}. Převod je nasměruje na cesty Windows, takže je Git v terminálech WSL pak nepoužije, stejně jako prostory vytvořené v Git for Windows, a může je odstranit.",
@@ -33724,7 +34017,12 @@
     }
   },
   "wslHostWindowsDriveFolder": {
+    "added": "{{name}} přidáno do {{distro}}",
+    "addedNext": "Agenty a terminály spouštěj z nové položky. Položce Windows zůstává Správa verzí, worktree a větve.",
+    "back": "Zpět",
     "choice": "Ponechat na {{drive}}, agenty spouštět v {{distro}}",
+    "confirm": "Potvrdit",
+    "done": "Hotovo",
     "updateHost": "Pro spouštění agentů ve složce na disku Windows aktualizuj Orcu v {{distro}}.",
     "warning": "Jen pro agenty a terminály. Správa verzí, worktree a větve zůstávají u záznamu ve Windows. Úpravy z Windows se objeví po obnovení. Hledání a Rychlé otevření mohou být u velkých složek pomalé nebo překročit časový limit. Git, který tam agenti sami spustí, může hlásit falešné změny konců řádků a být pomalý."
   },
@@ -33736,6 +34034,10 @@
       "agentWorkingOne": "Agent pracuje nebo čeká na odpověď",
       "automationRunningMany": "Aktivní běhy automatizací: {{n}}",
       "automationRunningOne": "Běh automatizace je aktivní",
+      "chatUnverifiable": "Orca teď nemůže zkontrolovat jeden chat",
+      "chatUnverifiableNamed": "Orca teď nemůže zkontrolovat tyto chaty: {{names}}",
+      "chatWorking": "Některý chat pracuje nebo čeká na odpověď",
+      "chatWorkingNamed": "Chaty, které pracují nebo čekají na odpověď: {{names}}",
       "dispatchRunningMany": "Probíhající úlohy agentů: {{n}}",
       "dispatchRunningOne": "Úloha agenta probíhá",
       "processRunningMany": "Terminály se spuštěným programem: {{n}}",
@@ -33748,6 +34050,7 @@
     "blockerHint": {
       "agentNotResumable": "Ukonči agenta v jeho terminálu a zkontroluj to znovu.",
       "agentWorking": "Nech ho dokončit, nebo ho zastav v jeho terminálu, a zkontroluj to znovu.",
+      "chatWorking": "Nech ho doběhnout nebo ho v chatu zastav a pak zkontroluj znovu.",
       "processRunning": "Zastav program (například dev server nebo editor) a zkontroluj to znovu.",
       "scrollbackTooLarge": "Vymaž výstup v těchto terminálech a zkontroluj to znovu.",
       "unverifiable": "Chvíli počkej a zkontroluj to znovu. Kvůli přesunu se nic nezastavuje.",
@@ -33831,9 +34134,10 @@
       "autoStoppedNotice": "Orca přestala projekty z {{distro}} přesouvat sama.",
       "autoStoppedNoticeDetail": "Zkontroluj hostitele {{distro}} v Nastavení a pak zvol Zkontrolovat znovu.",
       "blocker": "{{title}}. {{hint}}",
+      "chatNotOpened": "Orce se nepodařilo chat otevřít. Obnovíš to volbou Zkontrolovat znovu.",
       "checkAgain": "Zkontrolovat znovu",
       "declined": "Přesouvání je pozastavené, protože tyto projekty byly vráceny na tento počítač.",
-      "deferred": "Dokončování přesunu na hostitele {{distro}}: některé terminály jsou stále zaneprázdněné.",
+      "deferred": "Dokončování přesunu na hostitele {{distro}}: některé terminály nebo chaty jsou stále zaneprázdněné.",
       "distroGone": "{{distro}} už není nainstalovaná, takže projekty přesunuté na jejího hostitele nejde otevřít. Odebráním hostitele je odebereš z Orcy, nebo {{distro}} znovu nainstaluj a přesuň je na nového hostitele.",
       "distroReplaced": "{{distro}} byla od přesunu projektů nahrazena nebo obnovena. Přesuň je na jejího hostitele, nebo hostitele z Orcy odeber. V distribuci se nic nesmaže.",
       "distroReplacedConnectFailed": "K hostiteli {{distro}} se nepodařilo připojit: {{error}}",
@@ -33841,6 +34145,7 @@
       "distroReplacedMoveRunning": "Přesun na hostitele {{distro}} už probíhá. Po jeho dokončení zkus znovu Přesunout na hostitele.",
       "distroReplacedRegistryUnreadable": "Seznam distribucí WSL ve Windows se nepodařilo přečíst, takže se nic nepřesunulo. Zkus znovu Přesunout na hostitele.",
       "distroReplacedUnreachable": "S {{distro}} se nepodařilo spojit. Spusť ji a pak znovu zvol Přesunout na hostitele.",
+      "distroReplacedWindowNotSaved": "Nic se nepřesunulo. Než znovu zkusíš Přesunout na hostitele, zkontroluj neuložené změny ve všech oknech a uchovej si kopii každé verze.",
       "doneToast": "Projekty přesunuty na hostitele {{distro}}",
       "finishPending": "Dřívější přesun na hostitele {{distro}} je tam hotový. Orca ho tady dokončí po restartu, nebo hned přes Zkontrolovat znovu.",
       "move": "Přesunout",
@@ -33856,10 +34161,14 @@
         "manifestTooLarge": "uloženého stavu je víc, než jeden přesun zvládne přenést"
       },
       "removeHost": "Odebrat hostitele…",
+      "showChat": "Zobrazit chat",
       "showTerminal": "Zobrazit terminál",
       "stateLost": "Orca ztratila tvou dřívější volbu pro {{distro}}, takže tyto projekty sama nepřesune.",
       "stuck": "Dřívější přesun na hostitele {{distro}} se ještě úplně nedokončil.",
-      "terminalGone": "Tento terminál už v tomto okně není otevřený. Obnovíš to novou kontrolou."
+      "terminalGone": "Tento terminál už v tomto okně není otevřený. Obnovíš to novou kontrolou.",
+      "waitingConnectFailed": "Přesun na hostitele {{distro}} čeká, protože se k němu Orca nemohla připojit.",
+      "waitingConnectOnLaunchOff": "Přesun na hostitele {{distro}} čeká, protože je vypnuté Připojit při spuštění. Pokračuj volbou Zkontrolovat znovu.",
+      "waitingTryFailed": "Poslední pokus o přesun na hostitele {{distro}} se nezdařil. Zkus to znovu volbou Zkontrolovat znovu."
     },
     "preview": {
       "browserLoginsConflict": "Přihlášení v prohlížeči se nepřenesou, protože profil prohlížeče na hostiteli se už používá. Po přesunu se znovu přihlas na kartách prohlížeče hostitele.",
@@ -33902,16 +34211,28 @@
       "hostUnavailable": "Hostitel {{distro}} není připojený. Připoj ho v Nastavení a zkus to znovu.",
       "hostUpdateRequired": "Hostitel {{distro}} používá starší verzi Orcy. Aktualizuj ho v Nastavení a zkus to znovu.",
       "mappedDriveUnverifiable": "Orca nemohla ověřit písmeno jednotky, na které jsou některé projekty uložené. Ujisti se, že je jednotka připojená, a zkus to znovu.",
+      "newerTerminalService": "Nic se nepřesunulo, protože stále běží terminály z novější verze Orcy. Znovu je otevři z terminálu, který hlásí otevření v novější verzi, nebo Orcu aktualizuj. Pak to zkus znovu.",
+      "newerTerminalServiceChats": "Nic se nepřesunulo, protože novější verze Orcy stále provozuje terminály a chaty. Aktualizuj Orcu nebo tyto chaty ukonči a zkus to znovu.",
       "nothingMovable": "Žádný z těchto projektů zatím nejde přesunout na hostitele {{distro}}. U každého je uvedeno proč.",
       "nothingNew": "Tyto projekty už jsou na hostiteli {{distro}}.",
+      "olderTerminalService": "Nic se nepřesunulo, protože stále běží terminály ze starší verze Orcy. Restartuj Orcu, aby se k nim znovu připojila, a zkus to znovu.",
+      "outsideTerminals": "Nic se nepřesunulo, protože Orca nedokáže zjistit, ve které složce jsou některé otevřené terminály. Restartem Orcy je zavři a zkus to znovu.",
+      "outsideTerminalsNamed": "Nic se nepřesunulo, protože Orca nedokáže zjistit, ve které složce jsou tyto terminály: {{names}}. Zavři je přímo nebo restartem Orcy a zkus to znovu.",
       "pauseFailed": "Orca nemohla pozastavit terminály v těchto projektech, takže se nic nepřesunulo. Pozastavené terminály se znovu spustí, až je otevřeš. Zkus to znovu.",
       "previewFailed": "Orca nemohla tyto projekty zkontrolovat. Zkus to znovu.",
       "scopeChanged": "Během přípravy přesunu se změnil projekt, takže se nic nepřesunulo. Zkontroluj projekty a zkus to znovu.",
       "startFailed": "Orca ztratila spojení s přesunem. Stav zjistíš opětovným otevřením tohoto dialogu.",
+      "terminalServiceSilent": "Nic se nepřesunulo, protože terminálová služba Orcy neodpověděla. Zkus to za minutu znovu. Pokud se to opakuje, restartuj Orcu.",
       "terminalsBlocked": "Některé terminály, agenti nebo automatizace v těchto projektech jsou zaneprázdněné. Nic se nepřesunulo.",
+      "terminalsStillOpen": "Nic se nepřesunulo, protože ve složkách projektů jsou stále otevřené tyto terminály: {{names}}. Zavři je a zkus to znovu.",
       "tooLarge": "Tyto projekty mají příliš mnoho uloženého stavu pro přesun najednou. Přesouvej méně projektů současně.",
       "unavailable": "Přesun projektů na hostitele WSL není v tomto okně dostupný.",
-      "undoRunning": "Projekt se vrací z {{distro}}. Zkus to znovu, až to skončí."
+      "undoRunning": "Projekt se vrací z {{distro}}. Zkus to znovu, až to skončí.",
+      "unknownTerminalService": "Nic se nepřesunulo, protože Orca nedokáže zjistit, zda stále běží jiná verze její terminálové služby. Zkus to za minutu znovu. Pokud se to opakuje, restartuj počítač.",
+      "unknownTerminals": "Nic se nepřesunulo, protože Orca nedokáže zjistit, ve které složce jsou některé otevřené terminály. Zavři všechny plovoucí, nastavovací a přihlašovací terminály a zkus to znovu.",
+      "unknownTerminalsNamed": "Nic se nepřesunulo, protože Orca nedokáže zjistit, ve které složce jsou tyto terminály: {{names}}. Zavři je a zkus to znovu.",
+      "unsavedTextNotKept": "Nic se nepřesunulo, protože by se při přesunu nezachovaly neuložené změny v těchto souborech. Ulož je nebo zavři a zkus to znovu:",
+      "windowNotSaved": "Nic se nepřesunulo, protože okno Orcy nestihlo uložit svůj neuložený text. Zkus to znovu."
     },
     "reloadToast": {
       "title": "Pro dokončení přesunu znovu načti okno"
@@ -33944,6 +34265,7 @@
       "done": "Odkazy worktree opraveny.",
       "failed": "Orca tyto worktree nemohla opravit. Nic se nesmazalo. Zkontroluj je pomocí git worktree list a zkus to znovu.",
       "gitTooOld": "Aktualizuj Git v {{distro}} na verzi 2.31 nebo novější (teď má {{version}}) a pak znovu zvol Opravit.",
+      "partial": "Některé odkazy worktree byly opraveny, tyto ale ne: {{paths}}. Zvol znovu Opravit.",
       "running": "Oprava…",
       "startFirst": "Spusť ji a pak znovu zvol Opravit.",
       "windowsGitTooOld": "Aktualizuj Git for Windows na verzi 2.31 nebo novější (teď má {{version}}) a pak znovu zvol Opravit."
@@ -33986,6 +34308,8 @@
       "movePathDuplicate": "Stejnou složku používá i jiný projekt v tomto přesunu, takže zůstává na tomto počítači. Jeden z nich odeber a pak zvol Zkontrolovat znovu.",
       "notLocal": "Už běží na jiném hostiteli.",
       "other": "Nejde přesunout.",
+      "outsideWorkspaceTabs": "Má otevřené karty ve složce, na kterou tato distribuce nedosáhne ({{paths}}). Připoj její disk ve WSL, nebo tam zavři terminály, soubory a karty prohlížeče a zvol Zkontrolovat znovu. Chaty mohou zůstat otevřené.",
+      "outsideWorkspaceTabsMore": "Má otevřené karty ve složkách, na které tato distribuce nedosáhne ({{paths}} a další: {{more}}). Připoj jejich disky ve WSL, nebo v těchto pracovních prostorech zavři terminály, soubory a karty prohlížeče a zvol Zkontrolovat znovu. Chaty mohou zůstat otevřené.",
       "windowsDrive": "Jeho složka je na disku Windows, takže zůstane na tomto počítači.",
       "windowsGitDir": "Jeho složka Gitu je propojená cestou Windows (worktree nebo samostatná složka Gitu z Git for Windows), kterou Git na hostiteli WSL neumí následovat. Pokud jde o worktree, spusť z jeho hlavního projektu ve WSL git worktree repair s jeho složkou. U samostatné složky Gitu změň cestu v jejím souboru .git na cestu Linuxu. Pak zkontroluj znovu.",
       "windowsGitWorktrees": "Některé jeho worktree zaznamenal Git for Windows a Git na hostiteli WSL tyto záznamy nemůže použít. Zvol Opravit a nasměruj je na cesty Linuxu; oprava vypíše každý worktree, který opravit nejde."
@@ -33999,6 +34323,11 @@
       "switching": "Přepínání"
     },
     "title": "Přesunout projekty na hostitele {{distro}}",
+    "typingLock": {
+      "description": "Neuložený text zůstává zachovaný. Za chvíli můžeš zase psát. Terminály a chaty běží dál.",
+      "giveBackTitle": "Příprava projektů na nový přesun…",
+      "title": "Dokončování přesunu projektů…"
+    },
     "unfinished": {
       "many": "Automatizace přesunuté na hostitele {{distro}}, které jsou stále vypnuté: {{n}}. Orca hostitele opakovaně žádá, aby je znovu zapnul.",
       "one": "Jedna automatizace přesunutá na hostitele {{distro}} je stále vypnutá. Orca hostitele opakovaně žádá, aby ji znovu zapnul."

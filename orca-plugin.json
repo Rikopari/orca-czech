@@ -2,11 +2,11 @@
   "manifestVersion": 2,
   "id": "czech",
   "name": "Čeština pro Orcu",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "license": "MIT",
   "description": "Přeloží rozhraní Orcy do češtiny.",
   "engines": {
-    "orca": ">=1.4.321"
+    "orca": ">=1.4.323"
   },
   "execution": "data",
   "contributes": {

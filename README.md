@@ -80,7 +80,7 @@ Ve Windows použij `python` místo `python3`.
 
 Projekt navazuje na [tomasmarik-sys/orca-czech](https://github.com/tomasmarik-sys/orca-czech) od Tomáše Maříka (verze 0.1.2 pro Orcu 1.4.263): přebírá jeho překlad, styl i nástroje včetně historie repozitáře. Verze 0.2.0 doplňuje a aktualizuje texty pro Orcu 1.4.319.
 
-Anglický katalog `tools/en.json` a seznam `tools/protected-copy-keys.json` odpovídají vydání Orcy `v1.4.321`. Nové překlady vznikly strojově podle `STYLE.md` a zatím neprošly úplnou lidskou revizí. Chyby hlas v [issues](https://github.com/Rikopari/orca-czech/issues).
+Anglický katalog `tools/en.json` a seznam `tools/protected-copy-keys.json` odpovídají vydání Orcy `v1.4.323`. Nové překlady vznikly strojově podle `STYLE.md` a zatím neprošly úplnou lidskou revizí. Chyby hlas v [issues](https://github.com/Rikopari/orca-czech/issues).
 
 ## Licence
 
