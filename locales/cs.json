@@ -16468,7 +16468,7 @@
         "bar": {
           "AccountSwitchList": {
             "accounts": "Účty",
-            "left": "Vlevo",
+            "left": "Zbývá",
             "used": "Využito"
           },
           "CaffeinateStatusSegment": {

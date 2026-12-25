@@ -162,7 +162,7 @@ for k, v in cs.items():
         warnings["předložka před názvem počítače nebo zařízení (skloňování)"].append((f"{k} = {v}", f"{k}: „{v[:70]}“"))
 
 # --- varování: krátký popisek s více významy ----------------------------------------
-AMBIGUOUS = {"open", "closed", "read", "merge", "merged", "move", "check", "view", "review", "tab", "group", "split",
+AMBIGUOUS = {"open", "left", "closed", "read", "merge", "merged", "move", "check", "view", "review", "tab", "group", "split",
              "start", "set", "home", "present", "queue", "filter"}
 for k, v in cs.items():
     if k in en and en[k].strip().rstrip(".…").lower() in AMBIGUOUS:

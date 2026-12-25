@@ -46,6 +46,7 @@ Jednoslovná angličtina má často víc významů. Než ji přeložíš, urči 
 | View | Zobrazit | Zobrazení |
 | Review | Zkontrolovat | Review |
 | Group | Seskupit | Skupina |
+| Left | – | Vlevo (směr), Zbývá (využití, limity) |
 | Tab | – | Karta, klávesa `Tab`, oddělovač `Tabulátor` |
 
 ## Co se nepřekládá

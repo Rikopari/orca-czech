@@ -10,6 +10,7 @@
   "auto.components.sidebar.hostSection.localWindows": "Windows (místní)",
   "auto.components.sidebar.hostSection.localMac": "Mac (místní)",
   "auto.components.sidebar.hostSection.localLinux": "Linux (místní)",
+  "auto.components.status.bar.AccountSwitchList.left": "Zbývá",
   "menu.zoom": "Přepnout velikost",
   "auto.main.window.editableContextMenu.insert": "Vložit prvek",
   "components.native-chat.tool.row.read": "Přečteno",
