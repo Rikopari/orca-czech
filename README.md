@@ -70,9 +70,11 @@ Texty z větve main jde překládat dopředu přes `tools/merge_en.py` a `prepar
 
 ### Automaticky přes Hermes
 
-`tools/hermes_job.py` je denní úloha pro agenta [Hermes](https://github.com/NousResearch/hermes-agent): `gate` zjistí nové vydání a připraví dávky (když není co překládat, model se nespustí), agent je přeloží a `publish` založí PR z větve `orca-update/…`. Další vydání doplní do stejného PR, dokud není sloučený. PR se slučuje a taguje ručně.
+`tools/hermes_job.py` je denní úloha pro agenta [Hermes](https://github.com/NousResearch/hermes-agent): `gate` zjistí nové vydání a připraví dávky (když není co překládat, model se nespustí), agent je přeloží a `publish` založí PR z větve `orca-update/…`. Další vydání doplní do stejného PR, dokud není sloučený.
 
-Testy skriptů: `python3 -I -X utf8 tools/test_release.py`.
+`tools/publish_pr.py` pak PR zkontroluje a vydá: `find` hledá PR ke kontrole, `check` ověří pravidla (jen datové soubory, anglické podklady shodné s vydáním Orcy, verze o jedna vyšší, lint, validátor) a vypíše změněné překlady, agent je posoudí a buď opraví (`fix`), nechá člověku (`hold`), nebo vydá (`publish`: sloučení a tag). Skript běží vždy z `main`, kód z PR se nespouští.
+
+Testy skriptů: `python3 -I -X utf8 tools/test_release.py` a `python3 -I -X utf8 tools/test_publish_pr.py`.
 
 Ve Windows použij `python` místo `python3`.
 
