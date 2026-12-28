@@ -27844,7 +27844,7 @@
           "reopen": "Znovu otevřít",
           "reopenFailed": "Některé soubory se nepodařilo znovu otevřít. Otevři pracovní prostor a zkus Znovu otevřít ještě jednou.",
           "tooLargeToKeep_few": "{{count}} soubory jsou příliš velké na to, aby zůstaly k dispozici po zavření této zprávy. Otevři je znovu hned teď.",
-          "tooLargeToKeep_many": "{{count}} souboru je příliš mnoho dat na uchování po zavření této zprávy. Otevři soubory znovu hned teď.",
+          "tooLargeToKeep_many": "{{count}} souboru je příliš velkých na to, aby zůstalo k dispozici po zavření této zprávy. Otevři soubory znovu hned teď.",
           "tooLargeToKeep_one": "{{count}} soubor je příliš velký na to, aby zůstal k dispozici po zavření této zprávy. Otevři ho znovu hned teď.",
           "tooLargeToKeep_other": "{{count}} souborů je příliš velkých na to, aby zůstaly k dispozici po zavření této zprávy. Otevři je znovu hned teď."
         }
